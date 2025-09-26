@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Strona Główna - Twoja Gra{% endblock %}
+
+{% block content %}
+    <!-- SEKCJA "CO NOWEGO?" JEST TERAZ PIERWSZA I JEDYNA -->
+    <section id="whats-new" class="section">
+        <div class="container">
+            <h1>Co nowego?</h1> <!-- Zmieniamy na h1, bo to główny nagłówek strony -->
+            <p>
+                Treść Treść Treść Treść Treść
+                Treść Treść Treść Treść Treść
+                Treść Treść Treść Treść Treść
+                Treść Treść Treść Treść Treść
+                Treść Treść Treść Treść Treść
+                Treść Treść Treść Treść Treść
+            </p>
+            <!-- Przycisk pobierania może zostać na stronie głównej -->
+            <div class="download-button-container">
+                <a href="{{ url_for('download') }}" class="big-download-button">Pobierz Grę Teraz</a>
+            </div>
+        </div>
+    </section>
+{% endblock %}
