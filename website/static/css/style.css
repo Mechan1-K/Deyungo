@@ -15,6 +15,9 @@ body {
     background-size: 400% 400%;
     animation: gradientWave 15s ease infinite;
     min-height: 100vh;
+    /* DODANE: Flexbox dla sticky footer */
+    display: flex;
+    flex-direction: column;
 }
 
 /* Animacja falowania tła */
@@ -22,6 +25,11 @@ body {
     0% { background-position: 0% 50%; }
     50% { background-position: 100% 50%; }
     100% { background-position: 0% 50%; }
+}
+
+/* DODANE: Główna zawartość ma się rozciągać */
+main {
+    flex: 1 0 auto;
 }
 
 .container {
@@ -44,9 +52,15 @@ body {
 
 .nav-container {
     display: flex;
-    justify-content: flex-start; /* ZMIANA: z 'space-between' na 'flex-start' */
+    justify-content: space-between;
     align-items: center;
-    gap: 2rem; /* ZMIANA: Dodajemy odstęp między logo a przyciskami */
+}
+
+/* Lewa część nawigacji */
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
 }
 
 .nav-logo {
@@ -56,21 +70,16 @@ body {
     text-decoration: none;
     border: 2px dashed #ff6b6b;
     padding: 0.5rem 1rem;
-    /* Usuwamy marginesy, bo teraz mamy gap w kontenerze */
-    margin-right: 0;
 }
 
 .nav-menu {
     display: flex;
-    /* Usuwamy marginesy, bo teraz mamy gap w kontenerze */
-    margin-left: 0;
 }
 
 .nav-link {
     color: #fff;
     text-decoration: none;
-    /* ZMIANA: Margines teraz tylko między linkami, nie z lewej strony */
-    margin: 0 0.5rem; /* góra/dół: 0, lewo/prawo: 0.5rem */
+    margin: 0 0.5rem;
     padding: 0.5rem 1rem;
     border-radius: 4px;
     transition: all 0.3s ease;
@@ -81,17 +90,36 @@ body {
     color: #ff6b6b;
 }
 
+/* Prawa część nawigacji */
+.nav-right {
+    display: flex;
+    align-items: center;
+}
+
+/* Specjalny styl dla przycisku Pobierz Grę */
+.download-link {
+    background-color: rgba(255, 107, 107, 0.2);
+    border: 1px solid #ff6b6b;
+}
+
+.download-link:hover {
+    background-color: rgba(255, 107, 107, 0.4);
+}
+
 /* STYLY SEKCJI */
 .section {
     padding: 5rem 0;
 }
 
-#how-to-play {
-    background-color: rgba(42, 42, 42, 0.7); /* Półprzezroczyste */
+/* Różne tła dla różnych stron */
+/* Strona Główna (Co nowego?) ma jaśniejsze tło sekcji */
+#whats-new {
+    background-color: rgba(42, 42, 42, 0.8);
 }
 
-#whats-new {
-    background-color: rgba(26, 26, 26, 0.7); /* Półprzezroczyste */
+/* Strona "Jak grać?" ma ciemniejsze tło sekcji */
+#how-to-play {
+    background-color: rgba(26, 26, 26, 0.8);
 }
 
 h1, h2 {
@@ -124,7 +152,7 @@ p {
     font-size: 1.5rem;
     font-weight: bold;
     text-decoration: none;
-    border-radius: 50px; /* Bardzo zaokrąglone rogi */
+    border-radius: 50px;
     box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
     transition: all 0.4s ease;
     text-transform: uppercase;
@@ -132,25 +160,18 @@ p {
 }
 
 .big-download-button:hover {
-    transform: translateY(-3px); /* Unosi przycisk */
+    transform: translateY(-3px);
     box-shadow: 0 6px 20px rgba(255, 107, 107, 0.6);
     background: linear-gradient(to right, #ff8e8e, #ff6b6b);
 }
 
-/* STOPKA */
+/* STOPKA - ZAKTUALIZOWANA */
 .footer {
     background-color: rgba(17, 17, 17, 0.9);
     color: #666;
     text-align: center;
     padding: 2rem 0;
-}
-/* Opcjonalnie: różne tła dla różnych stron */
-/* Strona Główna (Co nowego?) ma jaśniejsze tło sekcji */
-#whats-new {
-    background-color: rgba(42, 42, 42, 0.8);
-}
-
-/* Strona "Jak grać?" ma ciemniejsze tło sekcji */
-#how-to-play {
-    background-color: rgba(26, 26, 26, 0.8);
+    /* DODANE: Stopka zawsze na dole */
+    flex-shrink: 0;
+    width: 100%;
 }
