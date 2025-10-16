@@ -1,19 +1,27 @@
-import pygame
+import pygame, random
 from functions import *
 from map_generator import *
-import random
+from models import *
+
+FPS = 60
 
 pygame.init()
 
 class Game:
     def __init__(self):
+        self.FPS = FPS
+
         self.window = pygame.display.set_mode((1000, 600), pygame.RESIZABLE)
         self.screen = pygame.Surface((1000, 600))
+        self.clock = pygame.time.Clock()
+
         random.seed()
         self.seed = random.randint(100000, 999999)
         random.seed(self.seed)
 
         self.map = []
+
+        self.room = Room("")
     
     def events(self):
         for event in pygame.event.get():
@@ -28,7 +36,9 @@ class Game:
                     self.map = generate_map(self.seed, 10, 15, (20, 20))
 
     def draw(self):
-        self.screen.fill("#FF0000")
+        self.screen.fill("#000000")
+
+        self.room.draw(self.screen)
 
         # ======================================================================
         # MAP DISPLAY
