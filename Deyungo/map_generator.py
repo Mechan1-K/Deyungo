@@ -1,3 +1,7 @@
+# ==============================================================================
+# WYGENEROWANE PROSTO Z CHAT GPT BEZ ŻADNYCH ZMIAN, KOMU BY SIĘ CHCIAŁO, PÓŹNIEJ SAMI ZROBIMY
+# ==============================================================================
+
 import random
 
 def generate_map(seed, min_rooms, max_rooms, map_size):
