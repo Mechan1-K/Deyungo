@@ -10,21 +10,29 @@ body {
     font-family: 'Courier New', monospace;
     color: #fff;
     line-height: 1.6;
-    /* Animowane gradientowe tło */
-    background: linear-gradient(-45deg, #2a2a2a, #1a1a1a, #333333, #2a2a2a);
+    /* Animowane gradientowe tło - wyraźniejsze kolory */
+    background: linear-gradient(-45deg, #232323, #444, #222, #3a3a3a, #232323);
     background-size: 400% 400%;
-    animation: gradientWave 15s ease infinite;
+    animation: gradientWave 30s linear infinite;
     min-height: 100vh;
     /* DODANE: Flexbox dla sticky footer */
     display: flex;
     flex-direction: column;
 }
 
-/* Animacja falowania tła */
+/* Bardziej płynna animacja gradientu */
 @keyframes gradientWave {
     0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
+    10% { background-position: 10% 52%; }
+    20% { background-position: 20% 48%; }
+    30% { background-position: 30% 53%; }
+    40% { background-position: 40% 47%; }
+    50% { background-position: 50% 50%; }
+    60% { background-position: 60% 52%; }
+    70% { background-position: 70% 48%; }
+    80% { background-position: 80% 53%; }
+    90% { background-position: 90% 47%; }
+    100% { background-position: 100% 50%; }
 }
 
 /* DODANE: Główna zawartość ma się rozciągać */
@@ -70,6 +78,8 @@ main {
     text-decoration: none;
     border: 2px dashed #ff6b6b;
     padding: 0.5rem 1rem;
+    /* DODANO: odstęp od lewej krawędzi */
+    margin-left: 10px;
 }
 
 .nav-menu {
@@ -94,6 +104,8 @@ main {
 .nav-right {
     display: flex;
     align-items: center;
+    /* DODANO: zwiększony odstęp od prawej krawędzi dla małego przycisku pobierania */
+    padding-right: 10px;
 }
 
 /* Specjalny styl dla przycisku Pobierz Grę */
