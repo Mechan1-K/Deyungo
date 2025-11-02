@@ -7,31 +7,31 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-    <div class="content-wrapper">
-        <nav class="navbar">
-            <div class="nav-container">
-                <!-- LEWA CZĘŚĆ: logo + podstawowe przyciski -->
-                <div class="nav-left">
-                    <a href="{{ url_for('index') }}" class="nav-logo">
-                        [LOGO]
-                    </a>
-                    <div class="nav-menu">
-                        <a href="{{ url_for('index') }}" class="nav-link">Strona Główna</a>
-                        <a href="{{ url_for('how_to_play') }}" class="nav-link">Jak grać?</a>
-                    </div>
-                </div>
-
-                <!-- PRAWA CZĘŚĆ: przycisk Pobierz Grę -->
-                <div class="nav-right">
-                    <a href="{{ url_for('download') }}" class="nav-link download-link">Pobierz Grę</a>
+    <nav class="navbar">
+        <div class="nav-container">
+            <!-- LEWA CZĘŚĆ: logo + podstawowe przyciski -->
+            <div class="nav-left">
+                <a href="{{ url_for('index') }}" class="nav-logo">
+                    [LOGO]
+                </a>
+                <div class="nav-menu">
+                    <a href="{{ url_for('index') }}" class="nav-link">Strona Główna</a>
+                    <a href="{{ url_for('how_to_play') }}" class="nav-link">Jak grać?</a>
+                    <!-- DODAJEMY NOWY PRZYCISK KONTAKT -->
+                    <a href="{{ url_for('contact') }}" class="nav-link">Kontakt</a>
                 </div>
             </div>
-        </nav>
 
-        <main>
-            {% block content %}{% endblock %}
-        </main>
-    </div>
+            <!-- PRAWA CZĘŚĆ: przycisk Pobierz Grę -->
+            <div class="nav-right">
+                <a href="{{ url_for('download') }}" class="nav-link download-link">Pobierz Grę</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
 
     <footer class="footer">
         <div class="container">

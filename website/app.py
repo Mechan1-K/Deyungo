@@ -10,10 +10,13 @@ def index():
 def download():
     return render_template("download.html")
 
-# DODAJEMY NOWĄ ŚCIEŻKĘ
 @app.route("/how-to-play")
 def how_to_play():
     return render_template("how-to-play.html")
+
+@app.route("/contact")
+def contact():
+    return render_template("contact.html")
 
 if __name__ == "__main__":
     app.run(debug=True)

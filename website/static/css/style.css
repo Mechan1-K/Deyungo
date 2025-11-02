@@ -187,3 +187,8 @@ p {
     flex-shrink: 0;
     width: 100%;
 }
+
+/* Strona Kontakt ma takie samo tło jak Jak grać? */
+#contact {
+    background-color: rgba(26, 26, 26, 0.8);
+}
