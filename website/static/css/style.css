@@ -10,34 +10,31 @@ body {
     font-family: 'Courier New', monospace;
     color: #fff;
     line-height: 1.6;
-    /* Animowane gradientowe tło - wyraźniejsze kolory */
-    background: linear-gradient(-45deg, #232323, #444, #222, #3a3a3a, #232323);
+    /* Animowane gradientowe tło */
+    background: linear-gradient(-45deg, #2a2a2a, #1a1a1a, #333333, #2a2a2a);
     background-size: 400% 400%;
-    animation: gradientWave 30s linear infinite;
+    animation: gradientWave 15s ease infinite;
     min-height: 100vh;
     /* DODANE: Flexbox dla sticky footer */
     display: flex;
     flex-direction: column;
 }
 
-/* Bardziej płynna animacja gradientu */
+/* Animacja falowania tła */
 @keyframes gradientWave {
     0% { background-position: 0% 50%; }
-    10% { background-position: 10% 52%; }
-    20% { background-position: 20% 48%; }
-    30% { background-position: 30% 53%; }
-    40% { background-position: 40% 47%; }
-    50% { background-position: 50% 50%; }
-    60% { background-position: 60% 52%; }
-    70% { background-position: 70% 48%; }
-    80% { background-position: 80% 53%; }
-    90% { background-position: 90% 47%; }
-    100% { background-position: 100% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
 }
 
-/* DODANE: Główna zawartość ma się rozciągać */
+/* DODANE: Główna zawartość ma jednolite tło i rozciąga się */
 main {
     flex: 1 0 auto;
+    /* JEDNOLITE TŁO DLA CAŁEJ ZAWARTOŚCI */
+    background-color: rgba(42, 42, 42, 0.85);
+    /* Zapobiega nakładaniu się na header i footer */
+    margin: 0;
+    padding: 0;
 }
 
 .container {
@@ -78,8 +75,6 @@ main {
     text-decoration: none;
     border: 2px dashed #ff6b6b;
     padding: 0.5rem 1rem;
-    /* DODANO: odstęp od lewej krawędzi */
-    margin-left: 10px;
 }
 
 .nav-menu {
@@ -104,8 +99,7 @@ main {
 .nav-right {
     display: flex;
     align-items: center;
-    /* DODANO: zwiększony odstęp od prawej krawędzi dla małego przycisku pobierania */
-    padding-right: 10px;
+    padding-right: 20px;
 }
 
 /* Specjalny styl dla przycisku Pobierz Grę */
@@ -118,21 +112,23 @@ main {
     background-color: rgba(255, 107, 107, 0.4);
 }
 
-/* STYLY SEKCJI */
+/* STYLY SEKCJI - USUWAMY INDYWIDUALNE TŁA */
 .section {
     padding: 5rem 0;
+    /* USUWAMY: background-color z poszczególnych sekcji */
+    /* Tło jest teraz ustawione dla całego main */
 }
 
-/* Różne tła dla różnych stron */
-/* Strona Główna (Co nowego?) ma jaśniejsze tło sekcji */
+/* USUWAMY: indywidualne tła dla sekcji, ponieważ teraz całe main ma tło */
+/*
 #whats-new {
     background-color: rgba(42, 42, 42, 0.8);
 }
 
-/* Strona "Jak grać?" ma ciemniejsze tło sekcji */
 #how-to-play {
     background-color: rgba(26, 26, 26, 0.8);
 }
+*/
 
 h1, h2 {
     color: #ff6b6b;
@@ -186,9 +182,4 @@ p {
     /* DODANE: Stopka zawsze na dole */
     flex-shrink: 0;
     width: 100%;
-}
-
-/* Strona Kontakt ma takie samo tło jak Jak grać? */
-#contact {
-    background-color: rgba(26, 26, 26, 0.8);
 }
