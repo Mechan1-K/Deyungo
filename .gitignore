@@ -1,18 +1,56 @@
-# Ignore PyCharm project files
+# Godot-specific ignores
+.import/
+.export/
+.export/*/
+.godot/
+
+# Imported assets cache (can be re-generated)
+*.import
+
+# Temporary files
+*.tmp
+*.temp
+*.log
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Icon?
+desktop.ini
+
+# Editor backup files
+*.bak
+*.old
+
+# Mono / C# specific ignores (if using C# with Godot)
+.mono/
+data_*/
+mono_crash.*
+
+# Build artifacts
+bin/
+obj/
+*.exe
+*.dll
+*.pdb
+*.mdb
+*.so
+*.dylib
+*.a
+*.lib
+
+# VSCode settings (if you use VSCode)
+.vscode/
+
+# JetBrains Rider / IntelliJ
 .idea/
 
-# Ignore common Python cache files
-__pycache__/
-*.py[cod]
-*.pyo
-*.pyd
+# Exported builds
+exports/
+export_presets.cfg
 
-# Ignore virtual environments
-venv/
-.env/
-.venv/
-
-# Ignore other common build artifacts
-*.egg-info/
-dist/
-build/
+# Optional: ignore user-specific Godot editor data
+.editor_settings-3.tres
+.editor_settings-4.tres
+.editor_layout.cfg
