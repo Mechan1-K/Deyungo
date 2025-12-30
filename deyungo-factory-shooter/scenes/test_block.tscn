@@ -1,7 +1,0 @@
-[gd_scene load_steps=2 format=3 uid="uid://bo8h5xmh58pap"]
-
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_7oohr"]
-size = Vector2(10, 10)
-
-[node name="Sprite2D" type="Sprite2D"]
-texture = SubResource("PlaceholderTexture2D_7oohr")

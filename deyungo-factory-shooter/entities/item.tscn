@@ -1,0 +1,23 @@
+[gd_scene load_steps=7 format=3 uid="uid://c4e8utoyu415a"]
+
+[ext_resource type="PackedScene" uid="uid://cpvfprmeif6i7" path="res://entities/entity.tscn" id="1_itrh2"]
+[ext_resource type="Script" uid="uid://cgkmoci6v725j" path="res://entities/item.gd" id="2_lry01"]
+[ext_resource type="Script" uid="uid://dmsdr22g0rhq" path="res://data/entity_data_type.gd" id="3_2xq2h"]
+[ext_resource type="Script" uid="uid://bj12wp8pa8e0b" path="res://data/item_stack.gd" id="3_3a21u"]
+
+[sub_resource type="Resource" id="Resource_3a21u"]
+script = ExtResource("3_3a21u")
+metadata/_custom_type_script = "uid://bj12wp8pa8e0b"
+
+[sub_resource type="Resource" id="Resource_2xq2h"]
+script = ExtResource("3_2xq2h")
+id = "item"
+health = -1
+base_data = {
+"item_stack": SubResource("Resource_3a21u")
+}
+metadata/_custom_type_script = "uid://dmsdr22g0rhq"
+
+[node name="entity" instance=ExtResource("1_itrh2")]
+script = ExtResource("2_lry01")
+entity_data = SubResource("Resource_2xq2h")

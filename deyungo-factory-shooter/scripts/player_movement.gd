@@ -3,8 +3,6 @@ extends CharacterBody2D
 @export var movement_speed : float = 500
 var character_direction : Vector2
 
-var block = preload("res://scenes/test_block.tscn")
-
 func _physics_process(_delta: float) -> void:
 	character_direction.x = Input.get_axis("move_left", "move_right")
 	character_direction.y = Input.get_axis("move_up", "move_down")
@@ -24,9 +22,3 @@ func _physics_process(_delta: float) -> void:
 		if %sprite.animation != "idle":
 			%sprite.animation = "idle"
 	move_and_slide()
-
-func _process(_delta) -> void:
-	if Input.is_action_just_pressed("place_test_block"):
-		var instance = block.instantiate()
-		instance.global_position = global_position
-		add_sibling(instance)
