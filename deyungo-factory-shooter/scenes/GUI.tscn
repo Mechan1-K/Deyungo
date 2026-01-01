@@ -1,0 +1,31 @@
+[gd_scene load_steps=3 format=3 uid="uid://b8h072t16yaqc"]
+
+[ext_resource type="Theme" uid="uid://07uuwjufelrj" path="res://assets/theme.tres" id="1_jbthi"]
+[ext_resource type="Script" uid="uid://lnq172kuyqdt" path="res://scripts/inventory.gd" id="2_5j4t3"]
+
+[node name="GUI_canvas_layer" type="CanvasLayer"]
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="."]
+anchors_preset = -1
+anchor_right = 0.437
+anchor_bottom = 0.344
+offset_right = -0.4164734
+offset_bottom = 0.08799744
+ratio = 2.25
+alignment_horizontal = 0
+alignment_vertical = 0
+
+[node name="PanelContainer" type="PanelContainer" parent="AspectRatioContainer"]
+layout_mode = 2
+theme = ExtResource("1_jbthi")
+
+[node name="MarginContainer" type="MarginContainer" parent="AspectRatioContainer/PanelContainer"]
+layout_mode = 2
+
+[node name="inventory" type="GridContainer" parent="AspectRatioContainer/PanelContainer/MarginContainer" groups=["inventory"]]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+columns = 9
+script = ExtResource("2_5j4t3")

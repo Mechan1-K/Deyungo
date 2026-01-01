@@ -28,6 +28,12 @@ func _ready() -> void:
 	buildings = get_resources_from_folder("res://buildings/")
 	items = get_resources_from_folder("res://items/")
 
+func get_item_by_id(item_id: String) -> ItemType:
+	for item in items:
+		if item.id == item_id:
+			return item
+	return null
+
 func get_items() -> Array:
 	return items
 

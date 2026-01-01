@@ -333,7 +333,7 @@ texture_region_size = Vector2i(32, 32)
 8:15/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_tbgi4"]
-physics_layer_0/collision_layer = 1
+physics_layer_0/collision_layer = 3
 sources/0 = SubResource("TileSetAtlasSource_jyhfs")
 sources/1 = SubResource("TileSetAtlasSource_tbgi4")
 

@@ -8,7 +8,7 @@ var initialized := false
 
 func _ready() -> void:
 	if entity_data:
-		runtime_data = entity_data.entity_data.duplicate(true)
+		runtime_data = entity_data.base_data.duplicate(true)
 		runtime_data["id"] = entity_data.id
 		runtime_data["health"] = entity_data.health
 
