@@ -11,6 +11,11 @@ func _ready() -> void:
 		runtime_data = entity_data.base_data.duplicate(true)
 		runtime_data["id"] = entity_data.id
 		runtime_data["health"] = entity_data.health
+	
+	set_collision_mask_value(2, false)
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	set_collision_mask_value(2, true)
 
 func create(data: Dictionary):
 	for key in data:

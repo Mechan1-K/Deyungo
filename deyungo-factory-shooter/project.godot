@@ -25,6 +25,8 @@ EntitySpawner="*res://data/entity_spawner_type.gd"
 player="Contains the player scene instance"
 entity_container="Contains all entities"
 inventory="Inventory grid container"
+item_holding="Has the texture of the currently held item in the Inventory"
+inv_item="Inventory item texture"
 
 [input]
 
@@ -75,6 +77,11 @@ building_2={
 test_spawn={
 "deadzone": 0.2,
 "events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":32,"key_label":0,"unicode":32,"location":0,"echo":false,"script":null)
+]
+}
+inventory={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194306,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
 ]
 }
 

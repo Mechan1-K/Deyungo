@@ -1,0 +1,42 @@
+[gd_scene load_steps=3 format=3 uid="uid://devf8g6k8w3qy"]
+
+[ext_resource type="Theme" uid="uid://07uuwjufelrj" path="res://assets/theme.tres" id="1_oog7l"]
+[ext_resource type="Script" uid="uid://lnq172kuyqdt" path="res://scripts/inventory.gd" id="2_ts6uu"]
+
+[node name="Inventory" type="AspectRatioContainer"]
+anchors_preset = -1
+anchor_right = 0.437
+anchor_bottom = 0.38300002
+offset_right = -0.41601563
+offset_bottom = -0.18400574
+ratio = 2.028
+alignment_horizontal = 0
+alignment_vertical = 0
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+layout_mode = 2
+theme = ExtResource("1_oog7l")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="MarginContainer2" type="MarginContainer" parent="PanelContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/margin_left = 4
+
+[node name="name" type="Label" parent="PanelContainer/VBoxContainer/MarginContainer2"]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="inventory" type="GridContainer" parent="PanelContainer/VBoxContainer/MarginContainer" groups=["inventory"]]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+columns = 9
+script = ExtResource("2_ts6uu")

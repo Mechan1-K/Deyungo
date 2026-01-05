@@ -1,6 +1,7 @@
-[gd_scene load_steps=3 format=3 uid="uid://o04a43easalr"]
+[gd_scene load_steps=4 format=3 uid="uid://o04a43easalr"]
 
 [ext_resource type="Theme" uid="uid://07uuwjufelrj" path="res://assets/theme.tres" id="1_tmeho"]
+[ext_resource type="Script" uid="uid://c0pamgs1hpmgs" path="res://scripts/inventory_tile.gd" id="2_i2dif"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_bwub4"]
 
@@ -13,10 +14,13 @@ offset_bottom = -0.16799927
 size_flags_horizontal = 3
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.0
+mouse_filter = 0
 theme = ExtResource("1_tmeho")
+script = ExtResource("2_i2dif")
 
 [node name="Panel" type="Panel" parent="."]
 layout_mode = 2
+mouse_filter = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="Panel"]
 layout_mode = 1
@@ -30,7 +34,7 @@ theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 4
 theme_override_constants/margin_bottom = 4
 
-[node name="item" type="TextureRect" parent="Panel/MarginContainer"]
+[node name="item" type="TextureRect" parent="Panel/MarginContainer" groups=["inv_item"]]
 layout_mode = 2
 texture = SubResource("PlaceholderTexture2D_bwub4")
 stretch_mode = 5

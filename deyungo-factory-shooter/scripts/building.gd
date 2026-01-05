@@ -1,7 +1,5 @@
 extends TileMapLayer
 
-
-
 func get_occupied_tiles() -> Array:
 	var occupied := []
 	
@@ -36,10 +34,8 @@ var selected: BuildingData = load("res://buildings/test_building.tres")
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("mode_build"):
 		mode = "build"
-		print("Building!")
 	if Input.is_action_just_pressed("mode_destroy"):
 		mode = "destroy"
-		print("Destroying!")
 	
 	if Input.is_action_just_pressed("building_1"):
 		selected = load("res://buildings/test_building.tres")
@@ -73,21 +69,12 @@ func _process(_delta: float) -> void:
 		else:
 			$preview.modulate = Color(0, 0, 0, 0)
 
-func _input(event) -> void:
-	if event is InputEventMouseButton and event.pressed:
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		var tile_pos := local_to_map(to_local(get_global_mouse_position()))
 		if mode == "build":
 			if can_place_tile(tile_pos):
 				set_cell(tile_pos, selected.source_id, selected.atlas_coords)
-				print("Placed building")
-			else:
-				print("Tiles occupied!")
 		elif mode == "destroy":
 			if get_origin_tile_data(tile_pos) != {}:
 				set_cell(get_origin_tile_data(tile_pos)["pos"])
-				print("Destroyed building")
-			else:
-				print("No building here!")
-				
-			
-		print(get_occupied_tiles())

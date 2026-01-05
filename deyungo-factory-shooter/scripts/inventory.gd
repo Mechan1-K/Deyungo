@@ -2,15 +2,34 @@ extends GridContainer
 
 var inventory: Inventory
 
-const tile = preload("res://scenes/inventory_tile.tscn")
+const tile = preload("res://GUI/inventory_tile.tscn")
 
-func link_inventory(inv: Inventory):
-	inventory = inv
+func interact_with_slot(slot_id: int):
+	var item_holding = get_tree().get_first_node_in_group("item_holding")
+	if item_holding.get_holding() == null:
+		item_holding.holding.deposit_item(inventory.withdraw_from_slot(slot_id, -1))
+	else:
+		item_holding.holding.items[0] = inventory.deposit_to_slot(item_holding.get_holding(), slot_id, true)
+
+func alt_interact_with_slot(slot_id: int):
+	var item_holding = get_tree().get_first_node_in_group("item_holding")
+	var item = item_holding.get_holding()
+	if item == null:
+		item_holding.holding.deposit_item(inventory.withdraw_from_slot(slot_id, -2))
+	elif inventory.items[slot_id] == null or inventory.items[slot_id].get("item_id") == item.item_id:
+		var withdrawn = item_holding.holding.withdraw_items(1)
+		if inventory.deposit_to_slot(withdrawn, slot_id) != null:
+			item.count += 1
+
+func _ready():
+	inventory = get_tree().get_first_node_in_group("player").inventory
 	
 	for i in range(inventory.slot_amount):
-		var slot := preload("res://scenes/inventory_tile.tscn").instantiate()
+		var slot := preload("res://GUI/inventory_tile.tscn").instantiate()
 		slot.name = str(i)
 		add_child(slot)
+	
+	get_parent().get_parent().find_child("name").text = inventory.name
 
 func _process(_delta: float) -> void:
 	for slot in get_children():

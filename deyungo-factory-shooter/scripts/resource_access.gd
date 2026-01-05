@@ -32,7 +32,7 @@ func get_item_by_id(item_id: String) -> ItemType:
 	for item in items:
 		if item.id == item_id:
 			return item
-	return null
+	return ItemType.new()
 
 func get_items() -> Array:
 	return items

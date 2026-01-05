@@ -9,4 +9,5 @@ size = Vector2(10, 10)
 script = ExtResource("1_pv0u0")
 texture = SubResource("PlaceholderTexture2D_pv0u0")
 id = "apple"
+max_count = 64
 metadata/_custom_type_script = "uid://j6nygfub7hs1"
