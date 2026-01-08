@@ -21,6 +21,16 @@ func alt_interact_with_slot(slot_id: int):
 		if inventory.deposit_to_slot(withdrawn, slot_id) != null:
 			item.count += 1
 
+func set_slot_textures():
+	for slot in get_children():
+		var inv_item = inventory.items[int(slot.name)]
+		if inv_item != null:
+			slot.find_child("item").texture = Resources.get_item_by_id(inv_item.item_id).texture
+			slot.find_child("count").text = str(inv_item.count)
+		else:
+			slot.find_child("item").texture = null
+			slot.find_child("count").text = ""
+
 func _ready():
 	inventory = get_tree().get_first_node_in_group("player").inventory
 	
@@ -32,11 +42,8 @@ func _ready():
 	get_parent().get_parent().find_child("name").text = inventory.name
 
 func _process(_delta: float) -> void:
-	for slot in get_children():
-		var inv_item = inventory.items[int(slot.name)]
-		if inv_item != null:
-			slot.find_child("item").texture = Resources.get_item_by_id(inv_item.item_id).texture
-			slot.find_child("count").text = str(inv_item.count)
-		else:
-			slot.find_child("item").texture = null
-			slot.find_child("count").text = ""
+	if Input.is_action_just_pressed("inventory"):
+		var inv_gui_container = find_parent("Inventory")
+		inv_gui_container.visible = not inv_gui_container.visible
+	
+	set_slot_textures()

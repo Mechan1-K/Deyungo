@@ -1,9 +1,10 @@
-[gd_scene load_steps=10 format=3 uid="uid://b8h072t16yaqc"]
+[gd_scene load_steps=11 format=3 uid="uid://b8h072t16yaqc"]
 
 [ext_resource type="Script" uid="uid://b80wfmjxqlimf" path="res://scripts/drop_box.gd" id="1_1x7qj"]
 [ext_resource type="Theme" uid="uid://07uuwjufelrj" path="res://assets/theme.tres" id="1_3mo81"]
 [ext_resource type="PackedScene" uid="uid://devf8g6k8w3qy" path="res://GUI/inventory_gui.tscn" id="1_fve4e"]
 [ext_resource type="Script" uid="uid://cixfmayh70y2m" path="res://scripts/item_holding.gd" id="2_17ifr"]
+[ext_resource type="PackedScene" uid="uid://ynt0xcrpqpj8" path="res://GUI/hotbar.tscn" id="5_eptif"]
 
 [sub_resource type="Theme" id="Theme_eptif"]
 
@@ -43,12 +44,17 @@ script = ExtResource("1_1x7qj")
 layout_mode = 1
 offset_bottom = 15.679999
 
+[node name="Hotbar" parent="Control" instance=ExtResource("5_eptif")]
+visible = false
+layout_mode = 1
+
 [node name="item_holding" type="PanelContainer" parent="Control" groups=["item_holding"]]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 0.437
 anchor_bottom = 0.383
-offset_bottom = 12.68
+offset_right = -463.424
+offset_bottom = -208.18399
 size_flags_horizontal = 3
 size_flags_vertical = 3
 mouse_filter = 2

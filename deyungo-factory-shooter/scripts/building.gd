@@ -37,11 +37,6 @@ func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("mode_destroy"):
 		mode = "destroy"
 	
-	if Input.is_action_just_pressed("building_1"):
-		selected = load("res://buildings/test_building.tres")
-	if Input.is_action_just_pressed("building_2"):
-		selected = load("res://buildings/toast_building.tres")
-	
 	var tile_pos = local_to_map(to_local(get_global_mouse_position()))
 	
 	var hovered = selected
