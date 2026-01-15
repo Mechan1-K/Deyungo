@@ -4,6 +4,39 @@ extends CharacterBody2D
 var character_direction: Vector2
 
 @export var inventory: Inventory = Inventory.new(36, "Player Inventory")
+var slot_selected: int = 0
+
+@export var build_layer_name: String = "foreground"
+
+func get_tile_world_rect(tilemap: TileMapLayer, cell: Vector2i) -> Rect2:
+	var world_pos = tilemap.to_global(tilemap.map_to_local(cell))
+	var source_id := tilemap.get_cell_source_id(cell)
+	var atlas_coords := tilemap.get_cell_atlas_coords(cell)
+	var source := tilemap.tile_set.get_source(source_id)
+	
+	if source is TileSetAtlasSource:
+		var texture_region = source.get_tile_texture_region(atlas_coords, 0)
+		return Rect2(Vector2i(world_pos) + texture_region.position, texture_region.size)
+		
+	return Rect2(world_pos, tilemap.tile_set.tile_size)
+
+func get_tiles_covering_position(tilemap: TileMapLayer, world_pos: Vector2, radius := 1) -> Array[Vector2i]:
+	var result: Array[Vector2i] = []
+
+	var local_pos = tilemap.to_local(world_pos)
+	var center = tilemap.local_to_map(local_pos)
+
+	for x in range(center.x - radius, center.x + radius + 1):
+		for y in range(center.y - radius, center.y + radius + 1):
+			var cell = Vector2i(x, y)
+			if tilemap.get_cell_source_id(cell) == -1:
+				continue
+
+			var rect = get_tile_world_rect(tilemap, cell)
+			if rect.has_point(world_pos):
+				result.append(cell)
+
+	return result
 
 func _ready() -> void:
 	inventory.deposit_item(ItemStack.new("apple", 10))
@@ -28,3 +61,10 @@ func _physics_process(_delta: float) -> void:
 		if %sprite.animation != "idle":
 			%sprite.animation = "idle"
 	move_and_slide()
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed:
+		for i in range(9):
+			if event.is_action("hotbar_" + str(i + 1)):
+				slot_selected = i
+				break

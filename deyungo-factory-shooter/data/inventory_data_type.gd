@@ -13,7 +13,7 @@ func _init(slots: int, inv_name: String = "Inventory", output: Array[int] = []) 
 	output_slots = output
 	for i in range(slot_amount):
 		items[i] = null
-
+		
 func get_slot_occupied_count() -> int:
 	var count := 0
 	for i in items.values():

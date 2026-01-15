@@ -10,6 +10,9 @@ func _ready():
 		slot.name = str(i)
 		add_child(slot)
 
+func get_slot_selected():
+	return get_tree().get_first_node_in_group("player").slot_selected
+
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("inventory"):
 		var inv_gui_container = find_parent("Hotbar")

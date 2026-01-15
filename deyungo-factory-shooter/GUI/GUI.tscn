@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://b8h072t16yaqc"]
+[gd_scene load_steps=12 format=3 uid="uid://b8h072t16yaqc"]
 
 [ext_resource type="Script" uid="uid://b80wfmjxqlimf" path="res://scripts/drop_box.gd" id="1_1x7qj"]
 [ext_resource type="Theme" uid="uid://07uuwjufelrj" path="res://assets/theme.tres" id="1_3mo81"]
@@ -6,7 +6,11 @@
 [ext_resource type="Script" uid="uid://cixfmayh70y2m" path="res://scripts/item_holding.gd" id="2_17ifr"]
 [ext_resource type="PackedScene" uid="uid://ynt0xcrpqpj8" path="res://GUI/hotbar.tscn" id="5_eptif"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eptif"]
+bg_color = Color(0.2, 0.2, 0.2, 1)
+
 [sub_resource type="Theme" id="Theme_eptif"]
+Panel/styles/panel = SubResource("StyleBoxFlat_eptif")
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3mo81"]
 
@@ -41,14 +45,15 @@ theme_override_styles/panel = SubResource("StyleBoxEmpty_3mo81")
 script = ExtResource("1_1x7qj")
 
 [node name="Inventory" parent="Control" instance=ExtResource("1_fve4e")]
+visible = false
 layout_mode = 1
 offset_bottom = 15.679999
 
 [node name="Hotbar" parent="Control" instance=ExtResource("5_eptif")]
-visible = false
 layout_mode = 1
 
 [node name="item_holding" type="PanelContainer" parent="Control" groups=["item_holding"]]
+visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 0.437

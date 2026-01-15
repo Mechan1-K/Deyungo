@@ -29,7 +29,7 @@ func can_place_tile(tile_pos) -> bool:
 	return can_place
 
 var mode = "build"
-var selected: BuildingData = load("res://buildings/test_building.tres")
+var selected: BuildingData = null
 
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("mode_build"):
@@ -37,35 +37,36 @@ func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("mode_destroy"):
 		mode = "destroy"
 	
-	var tile_pos = local_to_map(to_local(get_global_mouse_position()))
-	
-	var hovered = selected
-	if get_origin_tile_data(tile_pos) != {} and mode == "destroy":
-		hovered = get_origin_tile_data(tile_pos)["building"]
-	
-	var atlas := tile_set.get_source(hovered.source_id) as TileSetAtlasSource
-	
-	var texture := AtlasTexture.new()
-	texture.atlas = atlas.texture
-	texture.region = atlas.get_tile_texture_region(hovered.atlas_coords)
-	
-	$preview.texture = texture
-	$preview.position = map_to_local(tile_pos) - Vector2(atlas.get_tile_data(hovered.atlas_coords, 0).texture_origin)
-	
-	if mode == "build":
-		if can_place_tile(tile_pos):
-			$preview.modulate = Color(1, 1, 1, 0.5)
-		else:
-			$preview.modulate = Color(1, 0.1, 0.1, 0.5)
-	elif mode == "destroy":
-		if get_origin_tile_data(tile_pos) != {}:
-			$preview.modulate = Color(1, 0.5, 0.1, 0.6)
-			$preview.position = map_to_local(tile_pos) - Vector2(atlas.get_tile_data(hovered.atlas_coords, 0).texture_origin) - (Vector2(get_origin_tile_data(tile_pos)["offset"]) * Vector2(tile_set.tile_size))
-		else:
-			$preview.modulate = Color(0, 0, 0, 0)
+	if selected != null:
+		var tile_pos = local_to_map(to_local(get_global_mouse_position()))
+		
+		var hovered = selected
+		if get_origin_tile_data(tile_pos) != {} and mode == "destroy":
+			hovered = get_origin_tile_data(tile_pos)["building"]
+		
+		var atlas := tile_set.get_source(hovered.source_id) as TileSetAtlasSource
+		
+		var texture := AtlasTexture.new()
+		texture.atlas = atlas.texture
+		texture.region = atlas.get_tile_texture_region(hovered.atlas_coords)
+		
+		$preview.texture = texture
+		$preview.position = map_to_local(tile_pos) - Vector2(atlas.get_tile_data(hovered.atlas_coords, 0).texture_origin)
+		
+		if mode == "build":
+			if can_place_tile(tile_pos):
+				$preview.modulate = Color(1, 1, 1, 0.5)
+			else:
+				$preview.modulate = Color(1, 0.1, 0.1, 0.5)
+		elif mode == "destroy":
+			if get_origin_tile_data(tile_pos) != {}:
+				$preview.modulate = Color(1, 0.5, 0.1, 0.6)
+				$preview.position = map_to_local(tile_pos) - Vector2(atlas.get_tile_data(hovered.atlas_coords, 0).texture_origin) - (Vector2(get_origin_tile_data(tile_pos)["offset"]) * Vector2(tile_set.tile_size))
+			else:
+				$preview.modulate = Color(0, 0, 0, 0)
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT and selected != null:
 		var tile_pos := local_to_map(to_local(get_global_mouse_position()))
 		if mode == "build":
 			if can_place_tile(tile_pos):
