@@ -32,10 +32,16 @@ func get_item_by_id(item_id: String) -> ItemType:
 	for item in items:
 		if item.id == item_id:
 			return item
-	return ItemType.new()
+	return null
 
 func get_items() -> Array:
 	return items
+
+func get_building_by_id(building_id: String) -> BuildingData:
+	for building in buildings:
+		if building.building_id == building_id:
+			return building
+	return null
 
 func get_buildings() -> Array:
 	return buildings

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemType" load_steps=3 format=3 uid="uid://dxpdjcoxqwb6s"]
+
+[ext_resource type="Script" uid="uid://j6nygfub7hs1" path="res://data/item_data_type.gd" id="1_jptyb"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_jptyb"]
+size = Vector2(32, 32)
+
+[resource]
+script = ExtResource("1_jptyb")
+texture = SubResource("PlaceholderTexture2D_jptyb")
+id = "test_building"
+max_count = 64
+placeable = true
+metadata/_custom_type_script = "uid://j6nygfub7hs1"

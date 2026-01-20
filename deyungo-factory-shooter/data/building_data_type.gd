@@ -5,3 +5,7 @@ extends Resource
 @export var tile_size: Vector2i = Vector2i(1, 1)
 @export var source_id: int = 0
 @export var atlas_coords: Vector2i = Vector2i(0, 0)
+@export var durability: int = 10
+@export var mined_with: String = "pickaxe" # pickaxe, axe, sword (item tags)
+@export var mining_level: int = 1
+@export var logic: Script

@@ -30,47 +30,71 @@ func can_place_tile(tile_pos) -> bool:
 
 var mode = "build"
 var selected: BuildingData = null
+var mine_progress: int = 0
+var cell_damage := {}
 
 func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("mode_build"):
-		mode = "build"
-	if Input.is_action_just_pressed("mode_destroy"):
-		mode = "destroy"
+	var selected_item = get_tree().get_first_node_in_group("player").get_selected_item()
+	if selected_item != null:
+		if Resources.get_item_by_id(selected_item.item_id).placeable:
+			selected = Resources.get_building_by_id(selected_item.item_id)
+			mode = "build"
+		elif Resources.get_item_by_id(selected_item.item_id).tool[0] != "":
+			selected = null
+			mode = "mine"
+		else:
+			selected = null
 	
-	if selected != null:
+	if selected != null or mode == "mine":
 		var tile_pos = local_to_map(to_local(get_global_mouse_position()))
 		
 		var hovered = selected
-		if get_origin_tile_data(tile_pos) != {} and mode == "destroy":
+		if get_origin_tile_data(tile_pos) != {} and mode == "mine":
 			hovered = get_origin_tile_data(tile_pos)["building"]
 		
-		var atlas := tile_set.get_source(hovered.source_id) as TileSetAtlasSource
+		var atlas
+		if hovered != null:
+			atlas = tile_set.get_source(hovered.source_id) as TileSetAtlasSource
+			var texture := AtlasTexture.new()
+			texture.atlas = atlas.texture
+			texture.region = atlas.get_tile_texture_region(hovered.atlas_coords)
 		
-		var texture := AtlasTexture.new()
-		texture.atlas = atlas.texture
-		texture.region = atlas.get_tile_texture_region(hovered.atlas_coords)
-		
-		$preview.texture = texture
-		$preview.position = map_to_local(tile_pos) - Vector2(atlas.get_tile_data(hovered.atlas_coords, 0).texture_origin)
+			$preview.texture = texture
+			$preview.position = map_to_local(tile_pos) - Vector2(atlas.get_tile_data(hovered.atlas_coords, 0).texture_origin)
 		
 		if mode == "build":
 			if can_place_tile(tile_pos):
 				$preview.modulate = Color(1, 1, 1, 0.5)
 			else:
 				$preview.modulate = Color(1, 0.1, 0.1, 0.5)
-		elif mode == "destroy":
+		elif mode == "mine":
 			if get_origin_tile_data(tile_pos) != {}:
-				$preview.modulate = Color(1, 0.5, 0.1, 0.6)
+				$preview.modulate = Color(0.7, 0.7, 0.7, 1)
 				$preview.position = map_to_local(tile_pos) - Vector2(atlas.get_tile_data(hovered.atlas_coords, 0).texture_origin) - (Vector2(get_origin_tile_data(tile_pos)["offset"]) * Vector2(tile_set.tile_size))
 			else:
 				$preview.modulate = Color(0, 0, 0, 0)
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT and selected != null:
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		var tile_pos := local_to_map(to_local(get_global_mouse_position()))
 		if mode == "build":
 			if can_place_tile(tile_pos):
+				var player = get_tree().get_first_node_in_group("player")
+				player.inventory.withdraw_from_slot(player.slot_selected)
 				set_cell(tile_pos, selected.source_id, selected.atlas_coords)
-		elif mode == "destroy":
-			if get_origin_tile_data(tile_pos) != {}:
-				set_cell(get_origin_tile_data(tile_pos)["pos"])
+				
+		elif mode == "mine":
+			var tile_data = get_origin_tile_data(tile_pos)
+			if tile_data != {}:
+				var selected_item = get_tree().get_first_node_in_group("player").get_selected_item()
+				var item_type = Resources.get_item_by_id(selected_item.item_id)
+				if item_type.tool[0] == tile_data["building"].mined_with and item_type.tool[1] >= tile_data["building"].mining_level:
+					var damage = item_type.tool[1] + 1 - tile_data["building"].mining_level
+					if cell_damage.has(tile_data["pos"]):
+						cell_damage[tile_data["pos"]] += damage
+					else:
+						cell_damage[tile_data["pos"]] = damage
+					
+					if cell_damage[tile_data["pos"]] >= tile_data["building"].durability:
+						set_cell(tile_data["pos"])
+						EntitySpawner.spawn(preload("res://entities/item.tscn"), to_global(map_to_local(tile_pos)), {"item_stack": ItemStack.new(tile_data["building"].building_id, 1)})

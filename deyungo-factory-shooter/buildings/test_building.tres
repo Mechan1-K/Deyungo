@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_7qiny")
+building_id = "test_building"
 tile_size = Vector2i(2, 1)
 source_id = 1
 metadata/_custom_type_script = "uid://d1tod2uhxolnj"

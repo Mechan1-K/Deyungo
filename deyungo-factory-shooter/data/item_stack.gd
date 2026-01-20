@@ -11,8 +11,6 @@ func _init(id, amount) -> void:
 	item_data = Resources.get_item_by_id(id).base_data.duplicate(true)
 
 func clone() -> ItemStack:
-	var cloned := new("", 0)
-	cloned.item_id = item_id
-	cloned.count = count
+	var cloned := new(item_id, count)
 	cloned.item_data = item_data
 	return cloned

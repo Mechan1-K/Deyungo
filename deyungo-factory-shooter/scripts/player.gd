@@ -8,6 +8,9 @@ var slot_selected: int = 0
 
 @export var build_layer_name: String = "foreground"
 
+func get_selected_item() -> ItemStack:
+	return inventory.items[slot_selected]
+
 func get_tile_world_rect(tilemap: TileMapLayer, cell: Vector2i) -> Rect2:
 	var world_pos = tilemap.to_global(tilemap.map_to_local(cell))
 	var source_id := tilemap.get_cell_source_id(cell)
@@ -39,8 +42,8 @@ func get_tiles_covering_position(tilemap: TileMapLayer, world_pos: Vector2, radi
 	return result
 
 func _ready() -> void:
-	inventory.deposit_item(ItemStack.new("apple", 10))
-	inventory.deposit_to_slot(ItemStack.new("banana", 10), 1)
+	inventory.deposit_item(ItemStack.new("pickaxe", 1))
+	inventory.deposit_to_slot(ItemStack.new("test_building", 10), 1)
 
 func _physics_process(_delta: float) -> void:
 	character_direction.x = Input.get_axis("move_left", "move_right")
