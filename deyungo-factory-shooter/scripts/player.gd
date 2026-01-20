@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+const ITEM_ENTITY_PATH := "res://entities/item.tscn"
+
 @export var movement_speed: float = 100
 var character_direction: Vector2
 
@@ -7,6 +9,7 @@ var character_direction: Vector2
 var slot_selected: int = 0
 
 @export var build_layer_name: String = "foreground"
+@export var drop_strength: int = 5
 
 func get_selected_item() -> ItemStack:
 	return inventory.items[slot_selected]
@@ -71,3 +74,22 @@ func _input(event: InputEvent) -> void:
 			if event.is_action("hotbar_" + str(i + 1)):
 				slot_selected = i
 				break
+		if event.is_action("drop"):
+			if get_selected_item() != null:
+				var entity = EntitySpawner.spawn(preload(ITEM_ENTITY_PATH), position, {"item_stack": inventory.withdraw_from_slot(slot_selected, -1)})
+				while not entity.is_node_ready():
+					pass
+				if %sprite.flip_h:
+					entity.velocity = velocity + Vector2(-drop_strength, 0)
+				else:
+					entity.velocity = velocity + Vector2(drop_strength, 0)
+				
+	elif event is InputEventMouseButton and event.pressed:
+		if event.is_action("hotbar_up"):
+			slot_selected += 1
+			if slot_selected > 8:
+				slot_selected = 0
+		elif event.is_action("hotbar_down"):
+			slot_selected -= 1
+			if slot_selected < 0:
+				slot_selected = 8

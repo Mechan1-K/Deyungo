@@ -16,11 +16,12 @@ func _process(delta: float) -> void:
 	if runtime_data["pickup_time"] < 0:
 		runtime_data["pickup_time"] = 0
 
-func _physics_process(_delta: float) -> void:
-	move_and_collide(Vector2.ZERO)
+func _physics_process(delta: float) -> void:
+	if move_and_collide(velocity * delta):
+		velocity = Vector2.ZERO
 	
-	if velocity.length() > 1:
-		velocity = velocity.normalized()
+	if velocity.length() > 0:
+		velocity *= 0.95
 
 func on_body_entered(body):
 	if body.is_in_group("player") and runtime_data["pickup_time"] == 0:

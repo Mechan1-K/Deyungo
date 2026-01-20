@@ -77,24 +77,27 @@ func _process(_delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		var tile_pos := local_to_map(to_local(get_global_mouse_position()))
-		if mode == "build":
-			if can_place_tile(tile_pos):
-				var player = get_tree().get_first_node_in_group("player")
-				player.inventory.withdraw_from_slot(player.slot_selected)
-				set_cell(tile_pos, selected.source_id, selected.atlas_coords)
-				
-		elif mode == "mine":
-			var tile_data = get_origin_tile_data(tile_pos)
-			if tile_data != {}:
-				var selected_item = get_tree().get_first_node_in_group("player").get_selected_item()
-				var item_type = Resources.get_item_by_id(selected_item.item_id)
-				if item_type.tool[0] == tile_data["building"].mined_with and item_type.tool[1] >= tile_data["building"].mining_level:
-					var damage = item_type.tool[1] + 1 - tile_data["building"].mining_level
-					if cell_damage.has(tile_data["pos"]):
-						cell_damage[tile_data["pos"]] += damage
-					else:
-						cell_damage[tile_data["pos"]] = damage
-					
-					if cell_damage[tile_data["pos"]] >= tile_data["building"].durability:
-						set_cell(tile_data["pos"])
-						EntitySpawner.spawn(preload("res://entities/item.tscn"), to_global(map_to_local(tile_pos)), {"item_stack": ItemStack.new(tile_data["building"].building_id, 1)})
+		var tile_data = get_origin_tile_data(tile_pos)
+		
+		var player = get_tree().get_first_node_in_group("player")
+		var selected_item = player.get_selected_item()
+		if selected_item != null and selected_item.get("item_id") != null:
+			if mode == "build":
+				if Resources.get_item_by_id(selected_item.item_id).placeable:
+					if can_place_tile(tile_pos):
+						player.inventory.withdraw_from_slot(player.slot_selected)
+						set_cell(tile_pos, selected.source_id, selected.atlas_coords)
+			elif mode == "mine":
+				if tile_data != {}:
+					var item_type = Resources.get_item_by_id(selected_item.item_id)
+					if item_type.tool[0] == tile_data["building"].mined_with and item_type.tool[1] >= tile_data["building"].mining_level:
+						var damage = item_type.tool[1] + 1 - tile_data["building"].mining_level
+						if cell_damage.has(tile_data["pos"]):
+							cell_damage[tile_data["pos"]] += damage
+						else:
+							cell_damage[tile_data["pos"]] = damage
+						
+						if cell_damage[tile_data["pos"]] >= tile_data["building"].durability:
+							set_cell(tile_data["pos"])
+							cell_damage[tile_data["pos"]] = 0
+							EntitySpawner.spawn(preload("res://entities/item.tscn"), to_global(map_to_local(tile_pos)), {"item_stack": ItemStack.new(tile_data["building"].building_id, 1)})
