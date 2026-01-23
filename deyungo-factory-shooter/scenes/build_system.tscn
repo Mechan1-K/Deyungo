@@ -1,6 +1,6 @@
-[gd_scene load_steps=6 format=3 uid="uid://d3o75w442x14l"]
+[gd_scene load_steps=7 format=3 uid="uid://d3o75w442x14l"]
 
-[ext_resource type="Texture2D" uid="uid://x5u8fjcu2klt" path="res://assets/Tileset_16x16.png" id="1_1nlj3"]
+[ext_resource type="Texture2D" uid="uid://c8bv5ccj71qvu" path="res://assets/Tileset_16x16.png" id="1_1nlj3"]
 [ext_resource type="Script" uid="uid://wgr853armbve" path="res://scripts/building.gd" id="2_s37tc"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jyhfs"]
@@ -337,6 +337,18 @@ physics_layer_0/collision_layer = 3
 sources/0 = SubResource("TileSetAtlasSource_jyhfs")
 sources/1 = SubResource("TileSetAtlasSource_tbgi4")
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1nlj3"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
 [node name="building" type="TileMapLayer"]
 y_sort_enabled = true
 scale = Vector2(0.5, 0.5)
@@ -345,3 +357,9 @@ script = ExtResource("2_s37tc")
 
 [node name="preview" type="Sprite2D" parent="."]
 z_index = 1
+
+[node name="selection_box" type="Panel" parent="."]
+z_index = 1
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_1nlj3")

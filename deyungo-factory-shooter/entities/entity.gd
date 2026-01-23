@@ -7,7 +7,6 @@ var runtime_data := {}
 var initialized := false
 
 func _ready() -> void:
-	print(self)
 	if entity_data:
 		runtime_data = entity_data.base_data.duplicate(true)
 		runtime_data["id"] = entity_data.id

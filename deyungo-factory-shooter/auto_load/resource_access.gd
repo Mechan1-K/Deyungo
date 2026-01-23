@@ -34,7 +34,7 @@ func get_item_by_id(item_id: String) -> ItemType:
 			return item
 	return null
 
-func get_items() -> Array:
+func get_items() -> Array[Resource]:
 	return items
 
 func get_building_by_id(building_id: String) -> BuildingData:
@@ -43,5 +43,5 @@ func get_building_by_id(building_id: String) -> BuildingData:
 			return building
 	return null
 
-func get_buildings() -> Array:
+func get_buildings() -> Array[Resource]:
 	return buildings
