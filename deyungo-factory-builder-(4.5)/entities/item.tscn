@@ -1,0 +1,37 @@
+[gd_scene load_steps=7 format=3 uid="uid://c4e8utoyu415a"]
+
+[ext_resource type="PackedScene" uid="uid://cpvfprmeif6i7" path="res://entities/entity.tscn" id="1_itrh2"]
+[ext_resource type="Script" uid="uid://cgkmoci6v725j" path="res://entities/item.gd" id="2_lry01"]
+[ext_resource type="Script" uid="uid://dmsdr22g0rhq" path="res://data/entity_data_type.gd" id="3_2xq2h"]
+
+[sub_resource type="Resource" id="Resource_3a21u"]
+script = ExtResource("3_2xq2h")
+id = "item"
+health = -1
+base_data = {
+"pickup_time": 500
+}
+metadata/_custom_type_script = "uid://dmsdr22g0rhq"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2xq2h"]
+radius = 3.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3a21u"]
+radius = 8.0
+
+[node name="entity" instance=ExtResource("1_itrh2")]
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("2_lry01")
+entity_data = SubResource("Resource_3a21u")
+
+[node name="sprite" parent="." index="0"]
+scale = Vector2(0.7, 0.7)
+
+[node name="hitbox" parent="." index="1"]
+shape = SubResource("CircleShape2D_2xq2h")
+
+[node name="Area2D" type="Area2D" parent="." index="2"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" index="0"]
+shape = SubResource("CircleShape2D_3a21u")

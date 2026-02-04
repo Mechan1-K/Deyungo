@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="BuildingData" load_steps=5 format=3 uid="uid://bt1anew6xrvhm"]
+
+[ext_resource type="Script" uid="uid://bj12wp8pa8e0b" path="res://data/item_stack.gd" id="1_4y3vk"]
+[ext_resource type="Script" uid="uid://d1tod2uhxolnj" path="res://data/building_data_type.gd" id="1_7qiny"]
+[ext_resource type="Resource" uid="uid://1covwtqyjvpp" path="res://block_logic/test_building.tres" id="2_tof7q"]
+
+[sub_resource type="Resource" id="Resource_4y3vk"]
+script = ExtResource("1_4y3vk")
+item_id = "apple"
+count = 10
+metadata/_custom_type_script = "uid://bj12wp8pa8e0b"
+
+[resource]
+script = ExtResource("1_7qiny")
+building_id = "test_building"
+tile_size = Vector2i(2, 1)
+source_id = 1
+drops_self = false
+custom_drop = SubResource("Resource_4y3vk")
+can_interact = true
+logic = ExtResource("2_tof7q")
+metadata/_custom_type_script = "uid://d1tod2uhxolnj"

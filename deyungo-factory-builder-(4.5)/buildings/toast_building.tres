@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="BuildingData" load_steps=2 format=3 uid="uid://4l6eb5ib7yx5"]
+
+[ext_resource type="Script" uid="uid://d1tod2uhxolnj" path="res://data/building_data_type.gd" id="1_cgv85"]
+
+[resource]
+script = ExtResource("1_cgv85")
+building_id = "toast_building"
+atlas_coords = Vector2i(2, 6)
+metadata/_custom_type_script = "uid://d1tod2uhxolnj"

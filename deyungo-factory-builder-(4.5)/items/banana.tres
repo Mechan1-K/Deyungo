@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemType" load_steps=3 format=3 uid="uid://dkqmqa14dsbbu"]
+
+[ext_resource type="Script" uid="uid://j6nygfub7hs1" path="res://data/item_data_type.gd" id="1_mj8pl"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_mj8pl"]
+size = Vector2(16, 8)
+
+[resource]
+script = ExtResource("1_mj8pl")
+texture = SubResource("PlaceholderTexture2D_mj8pl")
+id = "banana"
+max_count = 64
+metadata/_custom_type_script = "uid://j6nygfub7hs1"

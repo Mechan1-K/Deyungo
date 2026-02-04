@@ -8,10 +8,10 @@ var mode = "build"
 var selected: BuildingData = null
 var mine_progress: int = 0
 var cell_damage := {}
-@onready var player = get_tree().get_first_node_in_group("player")
 
 func distance_to_player(tile_pos: Vector2i):
-	return (player.position - map_to_local(tile_pos)).length()
+	var player = get_tree().get_first_node_in_group("player")
+	return (player.position - to_global(map_to_local(tile_pos))).length()
 
 func get_occupied_tiles() -> Array:
 	var occupied := []
@@ -43,11 +43,12 @@ func can_place_tile(tile_pos) -> bool:
 
 
 func _process(_delta: float) -> void:
+	var player = get_tree().get_first_node_in_group("player")
 	var tile_pos = local_to_map(to_local(get_global_mouse_position()))
 	var origin_tile_data = get_origin_tile_data(tile_pos)
 	
 	# set mode depending on item selected
-	var selected_item = get_tree().get_first_node_in_group("player").get_selected_item()
+	var selected_item = player.get_selected_item()
 	
 	if selected_item != null:
 			if Resources.get_item_by_id(selected_item.item_id).placeable:
@@ -107,6 +108,7 @@ func _process(_delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	var player = get_tree().get_first_node_in_group("player")
 	var tile_pos := local_to_map(to_local(get_global_mouse_position()))
 	var tile_data = get_origin_tile_data(tile_pos)
 	var selected_item = player.get_selected_item()

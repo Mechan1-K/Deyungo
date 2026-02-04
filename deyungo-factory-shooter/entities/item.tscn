@@ -17,7 +17,7 @@ metadata/_custom_type_script = "uid://dmsdr22g0rhq"
 radius = 3.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3a21u"]
-radius = 6.0
+radius = 8.0
 
 [node name="entity" instance=ExtResource("1_itrh2")]
 collision_layer = 2
