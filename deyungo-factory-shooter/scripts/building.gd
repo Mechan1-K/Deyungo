@@ -142,5 +142,5 @@ func _unhandled_input(event: InputEvent) -> void:
 							
 							if tile_data["building"].logic != null:
 								tile_data["building"].logic.duplicate(true).on_break(tile_pos, BlockProcess.block_data, player)
-	elif event is InputEventKey and event.pressed and event.is_action("interact") and distance_to_player(tile_pos) <= interact_distance:
+	elif event is InputEventKey and event.pressed and event.is_action("interact") and distance_to_player(tile_pos) <= interact_distance and tile_data != {}:
 		tile_data["building"].logic.duplicate(true).interact(tile_pos, BlockProcess.block_data, player, selected_item)
