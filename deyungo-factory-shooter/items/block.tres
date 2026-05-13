@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="ItemType" load_steps=5 format=3 uid="uid://dxpdjcoxqwb6s"]
+[gd_resource type="Resource" script_class="ItemType" format=3 uid="uid://dxpdjcoxqwb6s"]
 
 [ext_resource type="Script" uid="uid://j6nygfub7hs1" path="res://data/item_data_type.gd" id="1_jptyb"]
 

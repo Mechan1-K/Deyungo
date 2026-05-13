@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3 uid="uid://b6w85mgup3jwy"]
+
+[ext_resource type="Script" uid="uid://d1tod2uhxolnj" path="res://data/building_data_type.gd" id="1_trr7i"]
+
+[resource]
+script = ExtResource("1_trr7i")
+source_id = 3
+mined_with = "axe"
+metadata/_custom_type_script = "uid://d1tod2uhxolnj"

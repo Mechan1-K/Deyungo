@@ -83,7 +83,7 @@ func withdraw_from_slot(slot_id, count: int = 1) -> ItemStack:
 	
 	var withdrawn = items[slot_id].clone()
 	if count == -1:
-		count = Resources.get_item_by_id(withdrawn.item_id).max_count
+			count = Resources.get_item_by_id(withdrawn.item_id).max_count
 	elif count == -2:
 		count = int(items[slot_id].count/2)
 		

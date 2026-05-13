@@ -10,6 +10,8 @@ func interact_with_slot(slot_id: int):
 		item_holding.holding.deposit_item(inventory.withdraw_from_slot(slot_id, -1))
 	else:
 		item_holding.holding.items[0] = inventory.deposit_to_slot(item_holding.get_holding(), slot_id, true)
+	
+	item_holding.holding.confirm_counts()
 
 func alt_interact_with_slot(slot_id: int):
 	var item_holding = get_tree().get_first_node_in_group("item_holding")
@@ -20,6 +22,8 @@ func alt_interact_with_slot(slot_id: int):
 		var withdrawn = item_holding.holding.withdraw_items(1)
 		if inventory.deposit_to_slot(withdrawn, slot_id) != null:
 			item.count += 1
+	
+	item_holding.holding.confirm_counts()
 
 func set_slot_textures():
 	for slot in get_children():

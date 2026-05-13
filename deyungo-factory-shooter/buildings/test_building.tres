@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="BuildingData" load_steps=5 format=3 uid="uid://bt1anew6xrvhm"]
+[gd_resource type="Resource" script_class="BuildingData" format=3 uid="uid://bt1anew6xrvhm"]
 
 [ext_resource type="Script" uid="uid://bj12wp8pa8e0b" path="res://data/item_stack.gd" id="1_4y3vk"]
 [ext_resource type="Script" uid="uid://d1tod2uhxolnj" path="res://data/building_data_type.gd" id="1_7qiny"]

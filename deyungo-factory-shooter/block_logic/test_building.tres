@@ -1,4 +1,4 @@
-[gd_resource type="Resource" load_steps=2 format=3 uid="uid://1covwtqyjvpp"]
+[gd_resource type="Resource" format=3 uid="uid://1covwtqyjvpp"]
 
 [sub_resource type="GDScript" id="GDScript_gr3g3"]
 script/source = "extends BaseBlock
