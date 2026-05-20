@@ -346,7 +346,9 @@ texture_region_size = Vector2i(40, 44)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mlri5"]
 texture = ExtResource("3_ygbnn")
+texture_region_size = Vector2i(16, 19)
 0:0/0 = 0
+0:0/0/texture_origin = Vector2i(0, 2)
 0:1/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_tbgi4"]

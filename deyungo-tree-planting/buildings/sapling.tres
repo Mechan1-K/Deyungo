@@ -5,6 +5,6 @@
 [resource]
 script = ExtResource("1_tn2yx")
 building_id = "sapling"
-source_id = 2
+source_id = 4
 mined_with = "axe"
 metadata/_custom_type_script = "uid://d1tod2uhxolnj"

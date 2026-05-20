@@ -7,4 +7,5 @@
 script = ExtResource("1_j8uuf")
 texture = ExtResource("2_l4ak8")
 id = "sapling"
+placeable = true
 metadata/_custom_type_script = "uid://j6nygfub7hs1"

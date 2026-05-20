@@ -6,4 +6,5 @@
 script = ExtResource("1_trr7i")
 source_id = 3
 mined_with = "axe"
+drops_self = false
 metadata/_custom_type_script = "uid://d1tod2uhxolnj"

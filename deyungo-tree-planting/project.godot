@@ -14,7 +14,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 [application]
 
-config/name="Deyungo Factory Builder"
+config/name="Deyungo Tree Planting"
 run/main_scene="uid://dhs5056c0ugag"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"

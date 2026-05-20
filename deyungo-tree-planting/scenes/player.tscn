@@ -1,6 +1,6 @@
-[gd_scene load_steps=17 format=3 uid="uid://cbmsydu8omg1g"]
+[gd_scene format=3 uid="uid://cbmsydu8omg1g"]
 
-[ext_resource type="Texture2D" uid="uid://crraaapsf4doj" path="res://assets/DinoSprites - doux.png" id="1_3vyb7"]
+[ext_resource type="Texture2D" uid="uid://c5steoq7k3rq0" path="res://assets/DinoSprites - doux.png" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://xeml0ce83pc2" path="res://scripts/player.gd" id="1_g2els"]
 [ext_resource type="Script" uid="uid://cgp1bultoebpn" path="res://data/inventory_data_type.gd" id="2_qhqgy"]
 
@@ -97,21 +97,21 @@ animations = [{
 radius = 2.0
 height = 8.0
 
-[node name="player" type="CharacterBody2D"]
+[node name="player" type="CharacterBody2D" unique_id=877156658]
 script = ExtResource("1_g2els")
 inventory = SubResource("Resource_dqkch")
 
-[node name="sprite" type="AnimatedSprite2D" parent="."]
+[node name="sprite" type="AnimatedSprite2D" parent="." unique_id=1171185443]
 unique_name_in_owner = true
 sprite_frames = SubResource("SpriteFrames_3v2ag")
 animation = &"walking"
 autoplay = "idle"
 frame_progress = 0.20065424
 
-[node name="collision" type="CollisionShape2D" parent="."]
+[node name="collision" type="CollisionShape2D" parent="." unique_id=784560297]
 position = Vector2(0, 7)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_jej6c")
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=232070369]
 zoom = Vector2(5, 5)
