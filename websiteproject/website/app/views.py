@@ -10,3 +10,6 @@ def download(request):
 def wiki(request):
     items = Item.objects.all()
     return render(request, 'app/wiki.html', {'items': items})
+
+def authors(request):
+    return render(request, 'app/authors.html')

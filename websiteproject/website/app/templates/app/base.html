@@ -18,9 +18,10 @@
             </a>
         </div>
         <div class="nav-links">
-            <a href="{% url 'home' %}">MENU</a>
-            <a href="{% url 'wiki' %}">WIKI</a>
-            <a href="{% url 'download' %}">POBIERZ</a>
+            <a href="{% url 'home' %}" class="{% if request.resolver_match.url_name == 'home' %}active-link{% endif %}">MENU</a>
+            <a href="{% url 'wiki' %}" class="{% if request.resolver_match.url_name == 'wiki' %}active-link{% endif %}">WIKI</a>
+            <a href="{% url 'download' %}" class="{% if request.resolver_match.url_name == 'download' %}active-link{% endif %}">POBIERZ</a>
+            <a href="{% url 'authors' %}" class="{% if request.resolver_match.url_name == 'authors' %}active-link{% endif %}">AUTORZY</a>
         </div>
     </nav>
 

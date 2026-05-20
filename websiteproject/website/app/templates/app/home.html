@@ -1,10 +1,26 @@
 {% extends 'app/base.html' %}
+{% load static %}
 
 {% block content %}
-<div class="home-container window">
-    <h1 class="title">Deyungo</h1>
-    <p class="description">Przetrwaj, buduj i odkrywaj tajemnice w mrocznym, oldschoolowym lesie.</p>
-    <div class="button-group">
+<div class="home-container">
+    <!-- Thematic ambient elements -->
+    <div class="fireflies-container">
+        <div class="firefly"></div>
+        <div class="firefly"></div>
+        <div class="firefly"></div>
+        <div class="firefly"></div>
+        <div class="firefly"></div>
+        <div class="firefly"></div>
+    </div>
+    <img src="{% static 'app/tree.png' %}" class="decor-tree tree-left" alt="Tree Decoration">
+    <img src="{% static 'app/tree.png' %}" class="decor-tree tree-right" alt="Tree Decoration">
+
+    <h1 class="title-massive">DEYUNGO</h1>
+    <h2 class="subtitle-tree">TREE PLANTING</h2>
+    <div class="home-desc-container">
+        <p class="description-large">Przetrwaj, buduj i odkrywaj tajemnice w mrocznym,<br>oldschoolowym lesie.</p>
+    </div>
+    <div class="button-stack">
         <a href="{% url 'download' %}" class="btn action-btn">Pobierz</a>
         <a href="{% url 'wiki' %}" class="btn action-btn">Przejdź do Wiki</a>
     </div>

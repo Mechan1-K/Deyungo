@@ -115,6 +115,21 @@ p { font-size: 1.3rem; line-height: 1.5; }
     color: #fff;
 }
 
+.nav-links a.active-link {
+    background: linear-gradient(90deg, #ffffff, #888888, #ffffff, #bbbbbb, #ffffff);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: textGradientFloat 3s linear infinite;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+}
+
+@keyframes textGradientFloat {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
 /* Content Area */
 .content {
     flex: 1;
@@ -125,16 +140,136 @@ p { font-size: 1.3rem; line-height: 1.5; }
 }
 
 /* General Layouts (Home, Download) */
-.home-container, .download-container {
-    background: var(--glass-bg);
-    border: 2px solid var(--glass-border);
-    backdrop-filter: blur(10px);
-    border-radius: 8px;
-    padding: 40px;
-    text-align: center;
-    max-width: 600px;
-    width: 100%;
+.home-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100vw;
+    height: calc(100vh - 70px);
+    position: absolute;
+    left: 0;
+    top: 70px;
+    
+    /* Slightly stronger subtle floating gradient background */
+    background: linear-gradient(135deg, rgba(10, 23, 16, 0.6), rgba(28, 54, 35, 0.8), rgba(45, 90, 39, 0.5), rgba(10, 23, 16, 0.6));
+    background-size: 400% 400%;
+    animation: floatingGradient 15s ease infinite;
 }
+
+/* Home Page Typography & Layout */
+.title-massive {
+    font-family: 'Press Start 2P', cursive;
+    font-size: clamp(3rem, 8vw, 7rem);
+    color: var(--highlight-green);
+    text-shadow: 4px 4px 0 var(--forest-dark), 0 0 20px rgba(92, 169, 68, 0.5);
+    text-transform: uppercase;
+    margin-bottom: 5px;
+    letter-spacing: 5px;
+}
+
+.subtitle-tree {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-weight: bold;
+    font-style: italic;
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    color: #ffffff;
+    letter-spacing: 3px;
+    margin-bottom: 40px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+}
+
+.home-desc-container {
+    background: rgba(10, 23, 16, 0.5);
+    padding: 20px 40px;
+    border-radius: 8px;
+    margin-bottom: 40px;
+    max-width: 800px;
+}
+
+.description-large {
+    font-family: 'VT323', monospace;
+    font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+    color: #e0eacb;
+    text-align: center;
+    line-height: 1.5;
+}
+
+.button-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+}
+
+.button-stack .btn {
+    width: 280px;
+    text-align: center;
+    font-size: 1.2rem;
+    padding: 18px;
+}
+
+/* Ensure home content stays above decor */
+.home-container > h1, 
+.home-container > h2, 
+.home-container > .home-desc-container, 
+.home-container > .button-stack {
+    z-index: 5;
+    position: relative;
+}
+
+/* Animated Fireflies */
+.fireflies-container {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.firefly {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: #c4ff75;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #c4ff75, 0 0 20px #85d666;
+    animation: float-firefly 10s infinite ease-in-out, glow-firefly 2s infinite alternate;
+}
+
+.firefly:nth-child(1) { top: 20%; left: 10%; animation-delay: 0s, 0s; animation-duration: 8s, 1.5s; }
+.firefly:nth-child(2) { top: 70%; left: 80%; animation-delay: -2s, -1s; animation-duration: 12s, 2s; }
+.firefly:nth-child(3) { top: 40%; left: 60%; animation-delay: -4s, -0.5s; animation-duration: 9s, 1.8s; }
+.firefly:nth-child(4) { top: 80%; left: 30%; animation-delay: -6s, -1.2s; animation-duration: 14s, 2.2s; }
+.firefly:nth-child(5) { top: 15%; left: 85%; animation-delay: -1s, -0.2s; animation-duration: 11s, 1.9s; }
+.firefly:nth-child(6) { top: 50%; left: 20%; animation-delay: -8s, -0.8s; animation-duration: 10s, 2.5s; }
+
+@keyframes float-firefly {
+    0% { transform: translateY(0) translateX(0); }
+    33% { transform: translateY(-30px) translateX(20px); }
+    66% { transform: translateY(-10px) translateX(-20px); }
+    100% { transform: translateY(0) translateX(0); }
+}
+
+@keyframes glow-firefly {
+    0% { opacity: 0.3; box-shadow: 0 0 5px #c4ff75; transform: scale(0.8); }
+    100% { opacity: 1; box-shadow: 0 0 15px #c4ff75, 0 0 30px #85d666; transform: scale(1.2); }
+}
+
+/* Decorative Trees */
+.decor-tree {
+    position: absolute;
+    bottom: -10vh;
+    height: 80vh;
+    opacity: 0.5;
+    pointer-events: none;
+    z-index: 0;
+    mix-blend-mode: screen; /* Removes black background and blends into green */
+    filter: sepia(1) hue-rotate(80deg) saturate(3) brightness(0.7); /* Tints the tree slightly green to match */
+}
+
+.tree-left { left: -10vw; transform: scaleX(-1); }
+.tree-right { right: -10vw; }
 
 .button-group {
     display: flex; gap: 20px; justify-content: center; margin-top: 30px;
@@ -271,6 +406,11 @@ p { font-size: 1.3rem; line-height: 1.5; }
     max-height: 70%;
     object-fit: contain;
     image-rendering: pixelated;
+    transition: transform 0.3s ease;
+}
+
+.item-tile:hover img {
+    transform: scale(1.2);
 }
 
 .item-name-label {
