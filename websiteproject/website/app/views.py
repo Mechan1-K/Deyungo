@@ -1,3 +1,12 @@
 from django.shortcuts import render
+from .models import Item
 
-# Create your views here.
+def home(request):
+    return render(request, 'app/home.html')
+
+def download(request):
+    return render(request, 'app/download.html')
+
+def wiki(request):
+    items = Item.objects.all()
+    return render(request, 'app/wiki.html', {'items': items})

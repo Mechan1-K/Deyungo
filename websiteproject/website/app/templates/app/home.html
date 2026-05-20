@@ -1,0 +1,12 @@
+{% extends 'app/base.html' %}
+
+{% block content %}
+<div class="home-container window">
+    <h1 class="title">Deyungo</h1>
+    <p class="description">Przetrwaj, buduj i odkrywaj tajemnice w mrocznym, oldschoolowym lesie.</p>
+    <div class="button-group">
+        <a href="{% url 'download' %}" class="btn action-btn">Pobierz</a>
+        <a href="{% url 'wiki' %}" class="btn action-btn">Przejdź do Wiki</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends 'app/base.html' %}
+
+{% block content %}
+<div class="download-container window">
+    <a href="{% url 'home' %}" class="back-link">&larr; Powrót</a>
+    <h2 class="title-small">Pobierz Deyungo</h2>
+    <div class="download-info">
+        <p><strong>Wersja:</strong> <span class="placeholder">[v1.0.0]</span></p>
+        <p><strong>Rozmiar:</strong> <span class="placeholder">[500 MB]</span></p>
+    </div>
+    <button class="btn download-btn" disabled>Pobierz Archiwum</button>
+</div>
+{% endblock %}
