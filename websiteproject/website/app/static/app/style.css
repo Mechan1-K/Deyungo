@@ -151,13 +151,13 @@ p { font-size: 1.3rem; line-height: 1.5; }
     left: 0;
     top: 70px;
     
-    /* Super visible flowing gradient */
+    /* Gradient 35% stronger */
     background: linear-gradient(135deg, 
-        #0e2117, 
-        #2a5c34, 
-        #5ca944, 
-        #c4ff75, 
-        #1c3623
+        #153323, 
+        #3b824a, 
+        #79cc5e, 
+        #d1ff8c, 
+        #24472d
     );
     background-size: 400% 400%;
     animation: floatingGradient 4s linear infinite;
