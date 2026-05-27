@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="BuildingData" format=3 uid="uid://1qalrfi56ewd"]
 
+[ext_resource type="Resource" uid="uid://i8r8bonrxrvf" path="res://block_logic/sapling.tres" id="1_kvtsx"]
 [ext_resource type="Script" uid="uid://d1tod2uhxolnj" path="res://data/building_data_type.gd" id="1_tn2yx"]
 
 [resource]
@@ -7,4 +8,5 @@ script = ExtResource("1_tn2yx")
 building_id = "sapling"
 source_id = 4
 mined_with = "axe"
+logic = ExtResource("1_kvtsx")
 metadata/_custom_type_script = "uid://d1tod2uhxolnj"

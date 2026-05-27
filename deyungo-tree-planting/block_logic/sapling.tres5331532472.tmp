@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3 uid="uid://i8r8bonrxrvf"]
+
+[sub_resource type="GDScript" id="GDScript_fiy2p"]
+script/source = "extends BaseBlock
+
+func on_place(pos: Vector2i, block_data: Dictionary, foreground: TileMapLayer, player: CharacterBody2D):
+	block_data[pos] = {\"growth\": 0}
+
+func on_break(pos: Vector2i, block_data: Dictionary, foreground: TileMapLayer, player: CharacterBody2D):
+	block_data[pos] = {}
+
+func tick(pos: Vector2i, block_data: Dictionary, foreground: TileMapLayer):
+	foreground.set_cell(pos, 3, Vector2i(0, 0))
+"
+
+[resource]
+script = SubResource("GDScript_fiy2p")
+metadata/_custom_type_script = "uid://ycuksw6skrhw"

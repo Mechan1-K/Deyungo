@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemType" format=3 uid="uid://bmjcyc1s3k7m7"]
+
+[ext_resource type="Script" uid="uid://j6nygfub7hs1" path="res://data/item_data_type.gd" id="1_i4ema"]
+[ext_resource type="Texture2D" uid="uid://5mb62y6t77qr" path="res://assets/drewno.png" id="2_emvyq"]
+
+[resource]
+script = ExtResource("1_i4ema")
+texture = ExtResource("2_emvyq")
+id = "log"
+max_count = 16
+metadata/_custom_type_script = "uid://j6nygfub7hs1"

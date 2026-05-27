@@ -121,7 +121,7 @@ func _unhandled_input(event: InputEvent) -> void:
 						player.inventory.withdraw_from_slot(player.slot_selected)
 						set_cell(tile_pos, selected.source_id, selected.atlas_coords)
 						if selected.logic != null:
-							selected.logic.duplicate(true).on_place(tile_pos, BlockProcess.block_data, player)
+							selected.logic.duplicate(true).on_place(tile_pos, BlockProcess.block_data, self, player)
 			elif mode == "mine":
 				if tile_data != {}:
 					var item_type = Resources.get_item_by_id(selected_item.item_id)
@@ -148,6 +148,6 @@ func _unhandled_input(event: InputEvent) -> void:
 								EntitySpawner.spawn(preload("res://entities/item.tscn"), to_global(map_to_local(tile_pos)) - Vector2(0, 1), {"item_stack": drop})
 							
 							if tile_data["building"].logic != null:
-								tile_data["building"].logic.duplicate(true).on_break(tile_pos, BlockProcess.block_data, player)
+								tile_data["building"].logic.duplicate(true).on_break(tile_pos, BlockProcess.block_data, self, player)
 	elif event is InputEventKey and event.pressed and event.is_action("interact") and distance_to_player(tile_pos) <= interact_distance and tile_data != {}:
-		tile_data["building"].logic.duplicate(true).interact(tile_pos, BlockProcess.block_data, player, selected_item)
+		tile_data["building"].logic.duplicate(true).interact(tile_pos, BlockProcess.block_data, self, player, selected_item)
