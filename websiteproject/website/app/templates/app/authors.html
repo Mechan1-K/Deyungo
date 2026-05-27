@@ -1,0 +1,28 @@
+{% extends 'app/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="home-container">
+    <!-- Thematic ambient elements -->
+    <div class="fireflies-container">
+        <div class="firefly"></div>
+        <div class="firefly"></div>
+        <div class="firefly"></div>
+        <div class="firefly"></div>
+        <div class="firefly"></div>
+        <div class="firefly"></div>
+    </div>
+    <img src="{% static 'app/tree.png' %}" class="decor-tree tree-left" alt="Tree Decoration">
+    <img src="{% static 'app/tree.png' %}" class="decor-tree tree-right" alt="Tree Decoration">
+
+    <h1 class="title-massive" style="font-size: clamp(2.5rem, 6vw, 5rem); margin-top: -80px;">AUTORZY</h1>
+    <div class="home-desc-container" style="text-align: left;">
+        <p class="description-large" style="margin-bottom: 10px;"><strong>Michał Kuczyński</strong> - Game Developer</p>
+        <p class="description-large" style="margin-bottom: 10px;"><strong>Dominik Wojdałowicz</strong> - Game Artist</p>
+        <p class="description-large"><strong>Piotr Swajda</strong> - Website Developer</p>
+    </div>
+    <div class="button-stack">
+        <a href="{% url 'home' %}" class="btn action-btn">Powrót</a>
+    </div>
+</div>
+{% endblock %}

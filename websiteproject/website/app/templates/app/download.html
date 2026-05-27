@@ -1,0 +1,30 @@
+{% extends 'app/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="home-container">
+    <!-- Thematic ambient elements -->
+    <div class="fireflies-container">
+        <div class="firefly"></div>
+        <div class="firefly"></div>
+        <div class="firefly"></div>
+        <div class="firefly"></div>
+        <div class="firefly"></div>
+        <div class="firefly"></div>
+    </div>
+    <img src="{% static 'app/tree.png' %}" class="decor-tree tree-left" alt="Tree Decoration">
+    <img src="{% static 'app/tree.png' %}" class="decor-tree tree-right" alt="Tree Decoration">
+
+    <h1 class="title-massive" style="font-size: clamp(2rem, 5vw, 4rem); margin-top: -80px;">POBIERZ DEYUNGO</h1>
+    
+    <div class="home-desc-container">
+        <p class="description-large"><strong>Wersja:</strong> <span class="placeholder">[v1.0.0]</span></p>
+        <p class="description-large"><strong>Rozmiar:</strong> <span class="placeholder">[500 MB]</span></p>
+    </div>
+    
+    <div class="button-stack">
+        <button class="btn action-btn" disabled style="opacity: 0.5; cursor: not-allowed;">Pobierz Archiwum</button>
+        <a href="{% url 'home' %}" class="btn action-btn">Powrót do Menu</a>
+    </div>
+</div>
+{% endblock %}

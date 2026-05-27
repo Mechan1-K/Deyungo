@@ -1,0 +1,33 @@
+{% extends 'app/base.html' %}
+
+{% block content %}
+<div class="wiki-layout">
+    <div class="sidebar">
+        <div class="sidebar-image-container">
+            <img id="sidebar-icon" src="" alt="" style="display: none;">
+            <div id="sidebar-icon-placeholder" class="no-icon">?</div>
+        </div>
+        <h3 id="sidebar-title">Wybierz przedmiot</h3>
+        <p id="sidebar-desc">Najedź myszką na kafelek, aby zobaczyć szczegóły.</p>
+    </div>
+
+    <div class="main-content">
+        <div class="grid-container">
+            {% for item in items %}
+                <div class="item-wrapper" data-name="{{ item.name }}" data-description="{{ item.description }}" data-image="{% if item.image %}{{ item.image.url }}{% endif %}">
+                    <div class="item-tile">
+                        {% if item.image %}
+                            <img src="{{ item.image.url }}" alt="{{ item.name }}">
+                        {% else %}
+                            <span class="no-icon">?</span>
+                        {% endif %}
+                    </div>
+                    <span class="item-name-label">{{ item.name }}</span>
+                </div>
+            {% empty %}
+                <p style="grid-column: 1 / -1;">Brak przedmiotów w bazie. Dodaj je w panelu administratora.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

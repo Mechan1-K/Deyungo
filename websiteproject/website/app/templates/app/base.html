@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deyungo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'app/style.css' %}">
+</head>
+<body>
+    <div class="background-animation"></div>
+    
+    <nav class="navbar">
+        <div class="nav-logo">
+            <a href="{% url 'home' %}">
+                <img src="{% static 'app/logo.png' %}" alt="Deyungo Logo" class="logo-img">
+            </a>
+        </div>
+        <div class="nav-links">
+            <a href="{% url 'home' %}" class="{% if request.resolver_match.url_name == 'home' %}active-link{% endif %}">MENU</a>
+            <a href="{% url 'wiki' %}" class="{% if request.resolver_match.url_name == 'wiki' %}active-link{% endif %}">WIKI</a>
+            <a href="{% url 'download' %}" class="{% if request.resolver_match.url_name == 'download' %}active-link{% endif %}">POBIERZ</a>
+            <a href="{% url 'authors' %}" class="{% if request.resolver_match.url_name == 'authors' %}active-link{% endif %}">AUTORZY</a>
+        </div>
+    </nav>
+
+    <div class="content">
+        {% block content %}{% endblock %}
+    </div>
+    <script src="{% static 'app/script.js' %}"></script>
+</body>
+</html>
