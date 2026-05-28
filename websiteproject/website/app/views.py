@@ -7,8 +7,10 @@ def home(request):
 def download(request):
     return render(request, 'app/download.html')
 
+from django.db.models.functions import Lower
+
 def wiki(request):
-    items = Item.objects.all().order_by('name')
+    items = Item.objects.all().order_by(Lower('name'))
     return render(request, 'app/wiki.html', {'items': items})
 
 def authors(request):
