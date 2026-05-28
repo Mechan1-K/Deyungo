@@ -8,7 +8,7 @@ def download(request):
     return render(request, 'app/download.html')
 
 def wiki(request):
-    items = Item.objects.all()
+    items = Item.objects.all().order_by('name')
     return render(request, 'app/wiki.html', {'items': items})
 
 def authors(request):

@@ -61,7 +61,6 @@ p { font-size: 1.3rem; line-height: 1.5; }
     background-image: radial-gradient(var(--leaf-green) 1px, transparent 1px);
     background-size: 50px 50px;
     opacity: 0.1;
-    animation: drift 60s linear infinite;
 }
 
 @keyframes drift {
@@ -97,7 +96,7 @@ p { font-size: 1.3rem; line-height: 1.5; }
 }
 
 .logo-img:hover {
-    transform: scale(1.1);
+    /* Statyczne, brak ruchu */
 }
 
 .nav-links {
@@ -116,18 +115,8 @@ p { font-size: 1.3rem; line-height: 1.5; }
 }
 
 .nav-links a.active-link {
-    background: linear-gradient(90deg, #ffffff, #888888, #ffffff, #bbbbbb, #ffffff);
-    background-size: 300% 300%;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: textGradientFloat 3s linear infinite;
-    text-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
-}
-
-@keyframes textGradientFloat {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
+    color: #ffffff;
+    font-weight: bold;
 }
 
 /* Content Area */
@@ -160,7 +149,7 @@ p { font-size: 1.3rem; line-height: 1.5; }
         #24472d
     );
     background-size: 400% 400%;
-    animation: floatingGradient 4s linear infinite;
+    animation: floatingGradient 10s linear infinite;
 }
 
 /* Home Page Typography & Layout */
@@ -186,7 +175,8 @@ p { font-size: 1.3rem; line-height: 1.5; }
 }
 
 .home-desc-container {
-    background: rgba(10, 23, 16, 0.5);
+    background: #0a1710;
+    border: 2px solid #1c3623;
     padding: 20px 40px;
     border-radius: 8px;
     margin-bottom: 40px;
@@ -239,8 +229,6 @@ p { font-size: 1.3rem; line-height: 1.5; }
     height: 6px;
     background: #c4ff75;
     border-radius: 50%;
-    box-shadow: 0 0 10px #c4ff75, 0 0 20px #85d666;
-    animation: float-firefly 10s infinite ease-in-out, glow-firefly 2s infinite alternate;
 }
 
 .firefly:nth-child(1) { top: 20%; left: 10%; animation-delay: 0s, 0s; animation-duration: 8s, 1.5s; }
@@ -297,7 +285,8 @@ p { font-size: 1.3rem; line-height: 1.5; }
 }
 
 .btn:hover:not(:disabled) {
-    background-color: var(--wood-light); color: #fff; transform: translateY(2px); box-shadow: 0 2px 0 var(--wood-dark);
+    background-color: var(--wood-light); 
+    color: #fff; 
 }
 
 /* Wiki Layout (Full screen split) */
@@ -310,7 +299,7 @@ p { font-size: 1.3rem; line-height: 1.5; }
 .sidebar {
     width: 300px;
     min-width: 300px;
-    background-color: var(--sidebar-bg);
+    background-color: #0a1710;
     border-right: 2px solid var(--highlight-green);
     padding: 40px 20px;
     display: flex;
@@ -402,7 +391,6 @@ p { font-size: 1.3rem; line-height: 1.5; }
 }
 
 .item-tile:hover {
-    transform: scale(1.05);
     box-shadow: 0 0 20px var(--glow);
     background-color: #6ceb4c;
 }
@@ -412,11 +400,10 @@ p { font-size: 1.3rem; line-height: 1.5; }
     max-height: 70%;
     object-fit: contain;
     image-rendering: pixelated;
-    transition: transform 0.3s ease;
 }
 
 .item-tile:hover img {
-    transform: scale(1.2);
+    /* Statyczne, brak ruchu */
 }
 
 .item-name-label {
