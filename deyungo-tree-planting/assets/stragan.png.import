@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://7j8tilxyob88"
-path="res://.godot/imported/tree_small_placeholder.png-9c3d6ba2bc06e587a130b41b70626e04.ctex"
+uid="uid://d0adxcpn713yt"
+path="res://.godot/imported/stragan.png-fe5d633b8b1d3fc0867ddad1ea0888b0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/tree_small_placeholder.png"
-dest_files=["res://.godot/imported/tree_small_placeholder.png-9c3d6ba2bc06e587a130b41b70626e04.ctex"]
+source_file="res://assets/stragan.png"
+dest_files=["res://.godot/imported/stragan.png-fe5d633b8b1d3fc0867ddad1ea0888b0.ctex"]
 
 [params]
 

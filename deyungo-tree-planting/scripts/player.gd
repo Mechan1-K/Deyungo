@@ -45,8 +45,6 @@ func get_tiles_covering_position(tilemap: TileMapLayer, world_pos: Vector2, radi
 	return result
 
 func _ready() -> void:
-	inventory.deposit_item(ItemStack.new("pickaxe", 1))
-	inventory.deposit_to_slot(ItemStack.new("test_building", 10), 1)
 	inventory.deposit_item(ItemStack.new("sapling", 1000))
 	inventory.deposit_item(ItemStack.new("axe", 1))
 

@@ -36,7 +36,7 @@ tile_map_data = PackedByteArray("AAD6//7/AAAAAAAAAAD6////AAAAAAAAAAD6/wAAAAAAAAA
 tile_set = SubResource("TileSet_85g3d")
 
 [node name="foreground" parent="." unique_id=556292968 groups=["build_foreground"] instance=ExtResource("3_sugp2")]
-tile_map_data = PackedByteArray("AAD8/wIAAwAAAAAAAAD+/wMABAAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAD9/wMAAAAAAAAAAAA=")
 
 [node name="entities" type="Node2D" parent="." unique_id=1027274129 groups=["entity_container"]]
 y_sort_enabled = true

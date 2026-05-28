@@ -12,7 +12,7 @@ metadata/_custom_type_script = "uid://bj12wp8pa8e0b"
 [resource]
 script = ExtResource("1_trr7i")
 building_id = "tree"
-source_id = 3
+source_id = 1
 mined_with = "axe"
 drops_self = false
 custom_drop = SubResource("Resource_jc6s5")

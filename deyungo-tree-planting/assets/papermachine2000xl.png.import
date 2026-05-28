@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://2olb62ghv8nv"
-path="res://.godot/imported/Tileset_16x16.png-37055b7207a408d85be933c30474e03f.ctex"
+uid="uid://dhksjy3vyx68r"
+path="res://.godot/imported/papermachine2000xl.png-8ffa324bf89eb82e2c74c19a933f3e09.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Tileset_16x16.png"
-dest_files=["res://.godot/imported/Tileset_16x16.png-37055b7207a408d85be933c30474e03f.ctex"]
+source_file="res://assets/papermachine2000xl.png"
+dest_files=["res://.godot/imported/papermachine2000xl.png-8ffa324bf89eb82e2c74c19a933f3e09.ctex"]
 
 [params]
 
