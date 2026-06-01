@@ -47,6 +47,7 @@ func get_tiles_covering_position(tilemap: TileMapLayer, world_pos: Vector2, radi
 func _ready() -> void:
 	inventory.deposit_item(ItemStack.new("sapling", 1000))
 	inventory.deposit_item(ItemStack.new("axe", 1))
+	inventory.deposit_item(ItemStack.new("sawmill", 1))
 
 func _physics_process(_delta: float) -> void:
 	character_direction.x = Input.get_axis("move_left", "move_right")

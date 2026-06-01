@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3 uid="uid://bprjbani2leut"]
+
+[ext_resource type="Script" uid="uid://d1tod2uhxolnj" path="res://data/building_data_type.gd" id="1_f55eo"]
+[ext_resource type="Resource" uid="uid://dwlo5oa0pqubk" path="res://block_logic/sawmill.tres" id="1_ykqbp"]
+
+[resource]
+script = ExtResource("1_f55eo")
+building_id = "sawmill"
+tile_size = Vector2i(3, 1)
+source_id = 2
+durability = 20
+mined_with = "axe"
+can_interact = true
+logic = ExtResource("1_ykqbp")
+metadata/_custom_type_script = "uid://d1tod2uhxolnj"

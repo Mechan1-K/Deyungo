@@ -35,9 +35,11 @@ func get_origin_tile_data(coords: Vector2i) -> Dictionary:
 
 func can_place_tile(tile_pos) -> bool:
 	var can_place := true
+	var occupied_tiles := get_occupied_tiles()
+	var ground = get_tree().get_first_node_in_group("ground")
 	for width in range(selected.tile_size.x):
 		for height in range(selected.tile_size.y):
-			if tile_pos + Vector2i(width, -height) in get_occupied_tiles():
+			if tile_pos + Vector2i(width, -height) in occupied_tiles or ground.get_cell_source_id(tile_pos + Vector2i(width, -height)) == 1:
 				can_place = false
 	return can_place
 
@@ -149,5 +151,5 @@ func _unhandled_input(event: InputEvent) -> void:
 							
 							if tile_data["building"].logic != null:
 								tile_data["building"].logic.duplicate(true).on_break(tile_pos, BlockProcess.block_data, self, player)
-	elif event is InputEventKey and event.pressed and event.is_action("interact") and distance_to_player(tile_pos) <= interact_distance and tile_data != {}:
+	elif event is InputEventKey and event.pressed and event.is_action("interact") and distance_to_player(tile_pos) <= interact_distance and tile_data != {} and tile_data["building"].logic != null:
 		tile_data["building"].logic.duplicate(true).interact(tile_pos, BlockProcess.block_data, self, player, selected_item)

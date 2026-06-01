@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://b0jiuydp7apot" path="res://assets/drzewo.png" id="2_jtlop"]
 [ext_resource type="Script" uid="uid://wgr853armbve" path="res://scripts/building.gd" id="2_s37tc"]
+[ext_resource type="Texture2D" uid="uid://ndsisupoejpl" path="res://assets/krajzega.png" id="3_jtlop"]
 [ext_resource type="Texture2D" uid="uid://bioyb4v3rvaff" path="res://assets/sadzonka.png" id="3_ygbnn"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mlri5"]
@@ -9,6 +10,7 @@ texture = ExtResource("3_ygbnn")
 texture_region_size = Vector2i(16, 19)
 0:0/0 = 0
 0:0/0/texture_origin = Vector2i(0, 2)
+0:0/0/y_sort_origin = -12
 0:1/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ygbnn"]
@@ -16,6 +18,8 @@ texture = ExtResource("2_jtlop")
 texture_region_size = Vector2i(48, 48)
 0:0/0 = 0
 0:0/0/texture_origin = Vector2i(0, 21)
+0:0/0/y_sort_origin = -12
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, 3, 4, 3, 4, -5, -4, -5)
 1:0/0 = 0
 2:0/0 = 0
 0:1/0 = 0
@@ -25,10 +29,23 @@ texture_region_size = Vector2i(48, 48)
 1:2/0 = 0
 2:2/0 = 0
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_08bwr"]
+texture = ExtResource("3_jtlop")
+texture_region_size = Vector2i(48, 32)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(-16, 8)
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 0, 40, 0, 40, 8, -8, 8)
+1:0/0 = 0
+2:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+
 [sub_resource type="TileSet" id="TileSet_tbgi4"]
 physics_layer_0/collision_layer = 3
 sources/0 = SubResource("TileSetAtlasSource_mlri5")
 sources/1 = SubResource("TileSetAtlasSource_ygbnn")
+sources/2 = SubResource("TileSetAtlasSource_08bwr")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1nlj3"]
 bg_color = Color(0.6, 0.6, 0.6, 0)

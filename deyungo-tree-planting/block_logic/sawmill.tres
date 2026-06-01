@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://dwlo5oa0pqubk"]
+
+[sub_resource type="GDScript" id="GDScript_p53wp"]
+script/source = "extends BaseBlock
+
+func interact(pos: Vector2i, block_data: Dictionary, foreground: TileMapLayer, player: CharacterBody2D, selected_item: ItemStack):
+	if selected_item != null:
+		if selected_item.item_id == \"log\":
+			player.get_selected_item().item_id = \"planks\"
+"
+
+[resource]
+script = SubResource("GDScript_p53wp")
+metadata/_custom_type_script = "uid://ycuksw6skrhw"
