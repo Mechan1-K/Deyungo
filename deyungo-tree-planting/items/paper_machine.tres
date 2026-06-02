@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemType" format=3 uid="uid://b17vty6wv4tu8"]
+
+[ext_resource type="Script" uid="uid://j6nygfub7hs1" path="res://data/item_data_type.gd" id="1_dh0pr"]
+[ext_resource type="Texture2D" uid="uid://dhksjy3vyx68r" path="res://assets/papermachine2000xl.png" id="2_l0b1j"]
+
+[resource]
+script = ExtResource("1_dh0pr")
+texture = ExtResource("2_l0b1j")
+id = "paper_machine"
+max_count = 1
+placeable = true
+metadata/_custom_type_script = "uid://j6nygfub7hs1"

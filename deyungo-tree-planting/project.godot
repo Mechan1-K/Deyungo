@@ -35,6 +35,7 @@ inv_item="Inventory item texture"
 build_foreground="Has the TileMapLayer responsible for the foreground"
 script_runner="runs scripts from block resources"
 ground="The terrain TileMapLayer"
+money_display="money display"
 
 [input]
 

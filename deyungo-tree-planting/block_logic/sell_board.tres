@@ -1,0 +1,21 @@
+[gd_resource type="Resource" format=3 uid="uid://cdktp74q4afw4"]
+
+[sub_resource type="GDScript" id="GDScript_lf5vc"]
+script/source = "extends BaseBlock
+
+@export var prices: Dictionary[String, int]
+
+func interact(pos: Vector2i, block_data: Dictionary, foreground: TileMapLayer, player: CharacterBody2D, selected_item: ItemStack):
+	if selected_item != null:
+		if selected_item.item_id in prices:
+			player.money += selected_item.count * prices[selected_item.item_id]
+			player.inventory.items[player.slot_selected] = null
+"
+
+[resource]
+script = SubResource("GDScript_lf5vc")
+prices = Dictionary[String, int]({
+"log": 1,
+"paper": 3,
+"planks": 2
+})
