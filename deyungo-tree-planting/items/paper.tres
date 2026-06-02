@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemType" format=3 uid="uid://dcv8to2to4nkb"]
+
+[ext_resource type="Script" uid="uid://j6nygfub7hs1" path="res://data/item_data_type.gd" id="1_tunla"]
+[ext_resource type="Texture2D" uid="uid://dtys3l78e58wb" path="res://assets/paper.png" id="2_xf2uf"]
+
+[resource]
+script = ExtResource("1_tunla")
+texture = ExtResource("2_xf2uf")
+id = "paper"
+max_count = 32
+metadata/_custom_type_script = "uid://j6nygfub7hs1"

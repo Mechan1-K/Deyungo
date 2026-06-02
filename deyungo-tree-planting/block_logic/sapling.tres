@@ -11,9 +11,10 @@ func on_break(pos: Vector2i, block_data: Dictionary, foreground: TileMapLayer, p
 
 func tick(pos: Vector2i, block_data: Dictionary, foreground: TileMapLayer):
 	if block_data.has(pos):
-		block_data[pos][\"growth\"] += 1
+		if randi_range(1, 10) == 10:
+			block_data[pos][\"growth\"] += 1
 		
-		if block_data[pos][\"growth\"] == 100:
+		if block_data[pos][\"growth\"] == 50:
 			foreground.set_cell(pos, 1, Vector2i(0, 0))
 "
 

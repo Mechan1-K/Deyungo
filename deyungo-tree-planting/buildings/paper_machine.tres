@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3 uid="uid://ccxj03tbl1bdr"]
+
+[ext_resource type="Script" uid="uid://d1tod2uhxolnj" path="res://data/building_data_type.gd" id="1_lxl1p"]
+[ext_resource type="Resource" uid="uid://dsf3mrq3epac7" path="res://block_logic/paper_machine.tres" id="1_siay5"]
+
+[resource]
+script = ExtResource("1_lxl1p")
+building_id = "paper_machine"
+tile_size = Vector2i(2, 1)
+source_id = 3
+durability = 20
+mined_with = "axe"
+can_interact = true
+logic = ExtResource("1_siay5")
+metadata/_custom_type_script = "uid://d1tod2uhxolnj"

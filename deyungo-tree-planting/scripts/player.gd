@@ -11,6 +11,8 @@ var slot_selected: int = 0
 @export var build_layer_name: String = "foreground"
 @export var drop_strength: int = 5
 
+var money: int = 0
+
 func get_selected_item() -> ItemStack:
 	return inventory.items[slot_selected]
 
@@ -45,9 +47,7 @@ func get_tiles_covering_position(tilemap: TileMapLayer, world_pos: Vector2, radi
 	return result
 
 func _ready() -> void:
-	inventory.deposit_item(ItemStack.new("sapling", 1000))
 	inventory.deposit_item(ItemStack.new("axe", 1))
-	inventory.deposit_item(ItemStack.new("sawmill", 1))
 
 func _physics_process(_delta: float) -> void:
 	character_direction.x = Input.get_axis("move_left", "move_right")
@@ -68,6 +68,9 @@ func _physics_process(_delta: float) -> void:
 		if %sprite.animation != "idle":
 			%sprite.animation = "idle"
 	move_and_slide()
+
+func _process(_delta: float) -> void:
+	get_tree().get_first_node_in_group("money_display").text = "Coins: " + str(money)
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed:

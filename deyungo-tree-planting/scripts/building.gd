@@ -138,17 +138,14 @@ func _unhandled_input(event: InputEvent) -> void:
 							set_cell(tile_data["pos"])
 							cell_damage[tile_data["pos"]] = 0
 							
-							var drop = null
 							if tile_data["building"].drops_self:
 								if Resources.get_item_by_id(tile_data["building"].building_id) != null:
-									drop = ItemStack.new(tile_data["building"].building_id, 1)
+									EntitySpawner.spawn(preload("res://entities/item.tscn"), to_global(map_to_local(tile_pos)) - Vector2(0, 1), {"item_stack": ItemStack.new(tile_data["building"].building_id, 1)})
 							else:
-								if tile_data["building"].custom_drop != null:
-									drop = tile_data["building"].custom_drop.clone()
-								
-							if drop != null:
-								EntitySpawner.spawn(preload("res://entities/item.tscn"), to_global(map_to_local(tile_pos)) - Vector2(0, 1), {"item_stack": drop})
-							
+								if tile_data["building"].custom_drops != null:
+									for i in range(len(tile_data["building"].custom_drops)):
+										EntitySpawner.spawn(preload("res://entities/item.tscn"), to_global(map_to_local(tile_pos)) - Vector2(0, 1 + (0.1 * i)), {"item_stack": tile_data["building"].custom_drops[i].clone()})
+										
 							if tile_data["building"].logic != null:
 								tile_data["building"].logic.duplicate(true).on_break(tile_pos, BlockProcess.block_data, self, player)
 	elif event is InputEventKey and event.pressed and event.is_action("interact") and distance_to_player(tile_pos) <= interact_distance and tile_data != {} and tile_data["building"].logic != null:

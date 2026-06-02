@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3 uid="uid://y1sfpklm4025"]
+
+[ext_resource type="Resource" uid="uid://cdktp74q4afw4" path="res://block_logic/sell_board.tres" id="1_0i6jm"]
+[ext_resource type="Script" uid="uid://d1tod2uhxolnj" path="res://data/building_data_type.gd" id="1_0ldx0"]
+
+[resource]
+script = ExtResource("1_0ldx0")
+building_id = "sell_board"
+tile_size = Vector2i(2, 1)
+source_id = 6
+mining_level = 10
+can_interact = true
+logic = ExtResource("1_0i6jm")
+metadata/_custom_type_script = "uid://d1tod2uhxolnj"

@@ -12,7 +12,7 @@ extends Resource
 @export var mining_level: int = 1
 
 @export var drops_self: bool = true
-@export var custom_drop: ItemStack
+@export var custom_drops: Array[ItemStack]
 
 @export var can_interact: bool = false
 @export var logic: BaseBlock

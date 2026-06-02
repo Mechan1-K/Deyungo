@@ -4,6 +4,11 @@
 [ext_resource type="Script" uid="uid://wgr853armbve" path="res://scripts/building.gd" id="2_s37tc"]
 [ext_resource type="Texture2D" uid="uid://ndsisupoejpl" path="res://assets/krajzega.png" id="3_jtlop"]
 [ext_resource type="Texture2D" uid="uid://bioyb4v3rvaff" path="res://assets/sadzonka.png" id="3_ygbnn"]
+[ext_resource type="Texture2D" uid="uid://dhksjy3vyx68r" path="res://assets/papermachine2000xl.png" id="4_og1u8"]
+[ext_resource type="Texture2D" uid="uid://2jfx33xws4wu" path="res://assets/tablica1.png" id="5_lc0qx"]
+[ext_resource type="Texture2D" uid="uid://8kwp8rl50m4" path="res://assets/tablica2.png" id="6_hwyrw"]
+[ext_resource type="Texture2D" uid="uid://t43m3th5518w" path="res://assets/tablica3.png" id="7_son4f"]
+[ext_resource type="Texture2D" uid="uid://cace5osvk6erk" path="res://assets/tablica4.png" id="8_rhwhi"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mlri5"]
 texture = ExtResource("3_ygbnn")
@@ -41,11 +46,57 @@ texture_region_size = Vector2i(48, 32)
 1:1/0 = 0
 2:1/0 = 0
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qwxrl"]
+texture = ExtResource("4_og1u8")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(-8, 8)
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 4, 24, 4, 24, 8, -8, 8)
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vla48"]
+texture = ExtResource("5_lc0qx")
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_s3s3d"]
+texture = ExtResource("6_hwyrw")
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_n3abg"]
+texture = ExtResource("7_son4f")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(-8, 8)
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, -8, 4, 24, 4, 24, 8)
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gp3mi"]
+texture = ExtResource("8_rhwhi")
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
 [sub_resource type="TileSet" id="TileSet_tbgi4"]
 physics_layer_0/collision_layer = 3
 sources/0 = SubResource("TileSetAtlasSource_mlri5")
 sources/1 = SubResource("TileSetAtlasSource_ygbnn")
 sources/2 = SubResource("TileSetAtlasSource_08bwr")
+sources/3 = SubResource("TileSetAtlasSource_qwxrl")
+sources/4 = SubResource("TileSetAtlasSource_vla48")
+sources/5 = SubResource("TileSetAtlasSource_s3s3d")
+sources/6 = SubResource("TileSetAtlasSource_n3abg")
+sources/7 = SubResource("TileSetAtlasSource_gp3mi")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1nlj3"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
