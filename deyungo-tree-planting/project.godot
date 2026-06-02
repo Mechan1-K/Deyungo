@@ -15,15 +15,15 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="Deyungo Tree Planting"
-run/main_scene="uid://dhs5056c0ugag"
+run/main_scene="uid://cfrktujrbsqi1"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 
 [autoload]
 
-Resources="*res://auto_load/resource_access.gd"
-EntitySpawner="*res://auto_load/entity_spawner.gd"
-BlockProcess="*res://auto_load/block_process.gd"
+BlockProcess="*uid://bdf36soc4mmkp"
+EntitySpawner="*uid://bdhp5hnadbeh7"
+Resources="*uid://bix3stphno3xq"
 
 [global_group]
 
