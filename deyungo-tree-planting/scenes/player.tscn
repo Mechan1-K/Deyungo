@@ -76,7 +76,7 @@ animations = [{
 }],
 "loop": true,
 "name": &"walking",
-"speed": 10.0
+"speed": 8.0
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jej6c"]
@@ -90,7 +90,7 @@ inventory = SubResource("Resource_dqkch")
 [node name="sprite" type="AnimatedSprite2D" parent="." unique_id=1171185443]
 unique_name_in_owner = true
 sprite_frames = SubResource("SpriteFrames_3v2ag")
-animation = &"idle"
+animation = &"walking"
 autoplay = "idle"
 
 [node name="collision" type="CollisionShape2D" parent="." unique_id=784560297]

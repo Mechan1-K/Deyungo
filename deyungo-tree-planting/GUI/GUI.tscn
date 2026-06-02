@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://cixfmayh70y2m" path="res://scripts/item_holding.gd" id="2_17ifr"]
 [ext_resource type="PackedScene" uid="uid://ynt0xcrpqpj8" path="res://GUI/hotbar.tscn" id="5_eptif"]
 [ext_resource type="Texture2D" uid="uid://dc26g1ujp1ycc" path="res://assets/koin.png" id="6_k501a"]
+[ext_resource type="Script" uid="uid://c6cjdglw23p87" path="res://scripts/shop.gd" id="7_yfgj6"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eptif"]
 bg_color = Color(0.2, 0.2, 0.2, 1)
@@ -114,3 +115,25 @@ anchor_bottom = 1.0
 theme_override_font_sizes/font_size = 12
 text = "DEYUNGO TREE PLANTING DEMO IS IN DEMO STAGE (EXPECT BORING GAME AND SOME BUGS)"
 metadata/_edit_use_anchors_ = true
+
+[node name="shop" type="PanelContainer" parent="Control" unique_id=859175302]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.32899305
+anchor_top = 0.46913576
+anchor_right = 0.6710069
+anchor_bottom = 0.5308642
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("7_yfgj6")
+metadata/_edit_use_anchors_ = true
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Control/shop" unique_id=1332401234]
+layout_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/shop/ScrollContainer" unique_id=1497297555]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3

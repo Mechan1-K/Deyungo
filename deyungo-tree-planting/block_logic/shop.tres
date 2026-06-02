@@ -1,0 +1,12 @@
+[gd_resource type="Resource" format=3 uid="uid://bb16ss2m4nq2r"]
+
+[sub_resource type="GDScript" id="GDScript_0l781"]
+script/source = "extends BaseBlock
+
+func interact(pos: Vector2i, block_data: Dictionary, foreground: TileMapLayer, player: CharacterBody2D, selected_item: ItemStack):
+	
+"
+
+[resource]
+script = SubResource("GDScript_0l781")
+metadata/_custom_type_script = "uid://ycuksw6skrhw"

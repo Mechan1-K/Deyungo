@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://dkhqsdtu6il4v"]
+
+[ext_resource type="Script" uid="uid://c8q7u23u24aus" path="res://scripts/shop_item.gd" id="1_2e2se"]
+[ext_resource type="Texture2D" uid="uid://dc26g1ujp1ycc" path="res://assets/koin.png" id="2_2e2se"]
+
+[node name="HBoxContainer" type="HBoxContainer" unique_id=1824851863]
+anchors_preset = -1
+anchor_right = 0.32291666
+anchor_bottom = 0.06481481
+offset_right = -372.0
+offset_bottom = -42.0
+script = ExtResource("1_2e2se")
+metadata/_edit_use_anchors_ = true
+
+[node name="item" type="TextureRect" parent="." unique_id=775559508]
+layout_mode = 2
+expand_mode = 2
+stretch_mode = 4
+
+[node name="name" type="Label" parent="." unique_id=1610094874]
+layout_mode = 2
+size_flags_horizontal = 2
+theme_override_font_sizes/font_size = 30
+text = "SHOP ITEM"
+
+[node name="money_box" type="HBoxContainer" parent="." unique_id=1198672474]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="coin" type="TextureRect" parent="money_box" unique_id=1015409810]
+layout_mode = 2
+size_flags_horizontal = 2
+texture = ExtResource("2_2e2se")
+expand_mode = 2
+stretch_mode = 4
+
+[node name="cost" type="Label" parent="money_box" unique_id=63553850]
+layout_mode = 2
+size_flags_horizontal = 2
+theme_override_font_sizes/font_size = 30
+text = "0"
+
+[node name="buy" type="Button" parent="money_box" unique_id=264436515]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_font_sizes/font_size = 20
+text = "BUY NOW!!!!"
