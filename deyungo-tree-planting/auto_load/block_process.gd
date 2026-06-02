@@ -14,7 +14,8 @@ func _process(_delta: float) -> void:
 		
 		var foreground = get_tree().get_first_node_in_group("build_foreground")
 		
-		for building in Resources.get_buildings():
-			if building.logic != null:
-				for block in foreground.get_used_cells_by_id(building.source_id, building.atlas_coords):
-					building.logic.duplicate(true).tick(Vector2i(block), block_data, foreground)
+		if foreground != null:
+			for building in Resources.get_buildings():
+				if building.logic != null:
+					for block in foreground.get_used_cells_by_id(building.source_id, building.atlas_coords):
+						building.logic.duplicate(true).tick(Vector2i(block), block_data, foreground)

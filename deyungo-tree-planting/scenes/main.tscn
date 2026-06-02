@@ -5,7 +5,6 @@
 [ext_resource type="Texture2D" uid="uid://buh4rfh7msmb1" path="res://assets/tile.png" id="2_o6xl0"]
 [ext_resource type="PackedScene" uid="uid://d3o75w442x14l" path="res://scenes/build_system.tscn" id="3_sugp2"]
 [ext_resource type="Script" uid="uid://o7tgck2scpte" path="res://scripts/entity_container.gd" id="4_tefeu"]
-[ext_resource type="Script" uid="uid://ccu4x18upcil8" path="res://scripts/debug_tester.gd" id="5_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://b8h072t16yaqc" path="res://GUI/GUI.tscn" id="7_o6xl0"]
 [ext_resource type="Script" uid="uid://bi2ufu6f0ed88" path="res://scripts/gui.gd" id="8_tipki"]
 [ext_resource type="AudioStream" uid="uid://c7cmjhccefy8w" path="res://assets/corridas_geometricas.mp3" id="9_85g3d"]
@@ -54,11 +53,7 @@ collision_mask = 5
 movement_speed = 80.0
 drop_strength = 50
 
-[node name="debug_tester" type="Node" parent="." unique_id=1703262194]
-script = ExtResource("5_tbgi4")
-
 [node name="GUI" parent="." unique_id=1370838949 instance=ExtResource("7_o6xl0")]
-visible = false
 script = ExtResource("8_tipki")
 
 [node name="background_music" type="AudioStreamPlayer" parent="." unique_id=1685706783]
