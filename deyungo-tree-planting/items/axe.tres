@@ -8,5 +8,5 @@ script = ExtResource("1_rui4e")
 texture = ExtResource("2_vijfb")
 id = "axe"
 max_count = 1
-tool = ["axe", 2]
+tool = ["axe", 1]
 metadata/_custom_type_script = "uid://j6nygfub7hs1"

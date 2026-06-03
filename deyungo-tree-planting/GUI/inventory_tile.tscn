@@ -1,11 +1,11 @@
-[gd_scene load_steps=4 format=3 uid="uid://o04a43easalr"]
+[gd_scene format=3 uid="uid://o04a43easalr"]
 
 [ext_resource type="Theme" uid="uid://07uuwjufelrj" path="res://assets/theme.tres" id="1_tmeho"]
 [ext_resource type="Script" uid="uid://c0pamgs1hpmgs" path="res://scripts/inventory_tile.gd" id="2_i2dif"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_bwub4"]
 
-[node name="inventory_tile" type="MarginContainer"]
+[node name="inventory_tile" type="MarginContainer" unique_id=518987520]
 anchors_preset = -1
 anchor_right = 0.065000005
 anchor_bottom = 0.116000004
@@ -18,11 +18,11 @@ mouse_filter = 0
 theme = ExtResource("1_tmeho")
 script = ExtResource("2_i2dif")
 
-[node name="Panel" type="Panel" parent="."]
+[node name="Panel" type="Panel" parent="." unique_id=2115639683]
 layout_mode = 2
 mouse_filter = 1
 
-[node name="MarginContainer" type="MarginContainer" parent="Panel"]
+[node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=2086922360]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -34,12 +34,13 @@ theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 4
 theme_override_constants/margin_bottom = 4
 
-[node name="item" type="TextureRect" parent="Panel/MarginContainer" groups=["inv_item"]]
+[node name="item" type="TextureRect" parent="Panel/MarginContainer" unique_id=1758852033 groups=["inv_item"]]
 layout_mode = 2
 texture = SubResource("PlaceholderTexture2D_bwub4")
+expand_mode = 3
 stretch_mode = 5
 
-[node name="count" type="Label" parent="Panel/MarginContainer"]
+[node name="count" type="Label" parent="Panel/MarginContainer" unique_id=1323503804]
 layout_mode = 2
 size_flags_vertical = 8
 theme_override_font_sizes/font_size = 20
