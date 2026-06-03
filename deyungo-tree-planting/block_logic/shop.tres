@@ -4,7 +4,7 @@
 script/source = "extends BaseBlock
 
 func interact(pos: Vector2i, block_data: Dictionary, foreground: TileMapLayer, player: CharacterBody2D, selected_item: ItemStack):
-	
+	foreground.find_parent(\"game_scene\").find_child(\"shop\").visible = true
 "
 
 [resource]

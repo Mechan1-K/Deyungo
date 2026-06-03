@@ -120,20 +120,56 @@ metadata/_edit_use_anchors_ = true
 visible = false
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.32899305
-anchor_top = 0.46913576
-anchor_right = 0.6710069
-anchor_bottom = 0.5308642
+anchor_left = 0.19618055
+anchor_top = 0.20216042
+anchor_right = 0.80375004
+anchor_bottom = 0.7979136
+offset_right = 0.079956055
+offset_bottom = -0.048034668
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("7_yfgj6")
 metadata/_edit_use_anchors_ = true
 
-[node name="ScrollContainer" type="ScrollContainer" parent="Control/shop" unique_id=1332401234]
+[node name="MarginContainer" type="MarginContainer" parent="Control/shop" unique_id=1597851422]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/shop/MarginContainer" unique_id=1384591131]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="Control/shop/MarginContainer/VBoxContainer" unique_id=465838724]
+layout_mode = 2
+ratio = 15.23
+stretch_mode = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="Control/shop/MarginContainer/VBoxContainer/AspectRatioContainer" unique_id=1649158433]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="Label" type="Label" parent="Control/shop/MarginContainer/VBoxContainer/AspectRatioContainer/MarginContainer" unique_id=326509399]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Le Market"
+
+[node name="exit" type="Button" parent="Control/shop/MarginContainer/VBoxContainer/AspectRatioContainer/MarginContainer" unique_id=1090171511]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Press zis button to leave le market"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Control/shop/MarginContainer/VBoxContainer" unique_id=1332401234]
 layout_mode = 2
 metadata/_edit_use_anchors_ = true
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Control/shop/ScrollContainer" unique_id=1497297555]
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/shop/MarginContainer/VBoxContainer/ScrollContainer" unique_id=1497297555]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+theme_override_constants/separation = 8
