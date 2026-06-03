@@ -24,7 +24,7 @@ Panel/styles/panel = SubResource("StyleBoxFlat_eptif")
 
 [node name="GUI_canvas_layer" type="CanvasLayer" unique_id=1183027624]
 
-[node name="Control" type="Control" parent="." unique_id=1898677888]
+[node name="GUI" type="Control" parent="." unique_id=1898677888]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -34,7 +34,7 @@ grow_vertical = 2
 mouse_filter = 2
 theme = SubResource("Theme_eptif")
 
-[node name="drop_box" type="PanelContainer" parent="Control" unique_id=752772930]
+[node name="drop_box" type="PanelContainer" parent="GUI" unique_id=752772930]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -46,15 +46,15 @@ theme = ExtResource("1_3mo81")
 theme_override_styles/panel = SubResource("StyleBoxEmpty_3mo81")
 script = ExtResource("1_1x7qj")
 
-[node name="Inventory" parent="Control" unique_id=1999015839 instance=ExtResource("1_fve4e")]
+[node name="Inventory" parent="GUI" unique_id=1999015839 instance=ExtResource("1_fve4e")]
 visible = false
 layout_mode = 1
 offset_bottom = 15.679999
 
-[node name="Hotbar" parent="Control" unique_id=1289590201 instance=ExtResource("5_eptif")]
+[node name="Hotbar" parent="GUI" unique_id=1289590201 instance=ExtResource("5_eptif")]
 layout_mode = 1
 
-[node name="item_holding" type="PanelContainer" parent="Control" unique_id=1870696729 groups=["item_holding"]]
+[node name="item_holding" type="PanelContainer" parent="GUI" unique_id=1870696729 groups=["item_holding"]]
 visible = false
 layout_mode = 1
 anchors_preset = -1
@@ -69,7 +69,7 @@ theme = SubResource("Theme_17ifr")
 theme_override_styles/panel = SubResource("StyleBoxEmpty_17ifr")
 script = ExtResource("2_17ifr")
 
-[node name="icon" type="TextureRect" parent="Control/item_holding" unique_id=642240493]
+[node name="icon" type="TextureRect" parent="GUI/item_holding" unique_id=642240493]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -77,7 +77,7 @@ mouse_filter = 2
 texture = SubResource("PlaceholderTexture2D_17ifr")
 stretch_mode = 5
 
-[node name="count" type="Label" parent="Control/item_holding" unique_id=2926376]
+[node name="count" type="Label" parent="GUI/item_holding" unique_id=2926376]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 10
@@ -85,7 +85,7 @@ theme_override_font_sizes/font_size = 20
 horizontal_alignment = 2
 vertical_alignment = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Control" unique_id=778325679]
+[node name="HBoxContainer" type="HBoxContainer" parent="GUI" unique_id=778325679]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.00086805556
@@ -94,19 +94,19 @@ anchor_right = 0.122395836
 anchor_bottom = 0.42746913
 metadata/_edit_use_anchors_ = true
 
-[node name="TextureRect" type="TextureRect" parent="Control/HBoxContainer" unique_id=1516937427]
+[node name="TextureRect" type="TextureRect" parent="GUI/HBoxContainer" unique_id=1516937427]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.21
 texture = ExtResource("6_k501a")
 stretch_mode = 4
 
-[node name="Label" type="Label" parent="Control/HBoxContainer" unique_id=1539809612 groups=["money_display"]]
+[node name="Label" type="Label" parent="GUI/HBoxContainer" unique_id=1539809612 groups=["money_display"]]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Coins: 0"
 
-[node name="Label" type="Label" parent="Control" unique_id=925632451]
+[node name="Label" type="Label" parent="GUI" unique_id=925632451]
 layout_mode = 1
 anchors_preset = -1
 anchor_top = 0.97376543
@@ -116,7 +116,7 @@ theme_override_font_sizes/font_size = 12
 text = "DEYUNGO TREE PLANTING DEMO IS IN DEMO STAGE (EXPECT BORING GAME AND SOME BUGS)"
 metadata/_edit_use_anchors_ = true
 
-[node name="shop" type="PanelContainer" parent="Control" unique_id=859175302]
+[node name="shop" type="PanelContainer" parent="GUI" unique_id=859175302]
 visible = false
 layout_mode = 1
 anchors_preset = -1
@@ -131,45 +131,64 @@ grow_vertical = 2
 script = ExtResource("7_yfgj6")
 metadata/_edit_use_anchors_ = true
 
-[node name="MarginContainer" type="MarginContainer" parent="Control/shop" unique_id=1597851422]
+[node name="MarginContainer" type="MarginContainer" parent="GUI/shop" unique_id=1597851422]
 layout_mode = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_top = 0
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Control/shop/MarginContainer" unique_id=1384591131]
+[node name="VBoxContainer" type="VBoxContainer" parent="GUI/shop/MarginContainer" unique_id=1384591131]
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="AspectRatioContainer" type="AspectRatioContainer" parent="Control/shop/MarginContainer/VBoxContainer" unique_id=465838724]
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="GUI/shop/MarginContainer/VBoxContainer" unique_id=465838724]
 layout_mode = 2
 ratio = 15.23
 stretch_mode = 0
 
-[node name="MarginContainer" type="MarginContainer" parent="Control/shop/MarginContainer/VBoxContainer/AspectRatioContainer" unique_id=1649158433]
+[node name="MarginContainer" type="MarginContainer" parent="GUI/shop/MarginContainer/VBoxContainer/AspectRatioContainer" unique_id=1649158433]
 layout_mode = 2
 theme_override_constants/margin_left = 5
 theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="Label" type="Label" parent="Control/shop/MarginContainer/VBoxContainer/AspectRatioContainer/MarginContainer" unique_id=326509399]
+[node name="Label" type="Label" parent="GUI/shop/MarginContainer/VBoxContainer/AspectRatioContainer/MarginContainer" unique_id=326509399]
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
 text = "Le Market"
 
-[node name="exit" type="Button" parent="Control/shop/MarginContainer/VBoxContainer/AspectRatioContainer/MarginContainer" unique_id=1090171511]
+[node name="exit" type="Button" parent="GUI/shop/MarginContainer/VBoxContainer/AspectRatioContainer/MarginContainer" unique_id=1090171511]
 layout_mode = 2
 size_flags_horizontal = 8
 text = "Press zis button to leave le market"
 
-[node name="ScrollContainer" type="ScrollContainer" parent="Control/shop/MarginContainer/VBoxContainer" unique_id=1332401234]
+[node name="ScrollContainer" type="ScrollContainer" parent="GUI/shop/MarginContainer/VBoxContainer" unique_id=1332401234]
 layout_mode = 2
 metadata/_edit_use_anchors_ = true
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Control/shop/MarginContainer/VBoxContainer/ScrollContainer" unique_id=1497297555]
+[node name="VBoxContainer" type="VBoxContainer" parent="GUI/shop/MarginContainer/VBoxContainer/ScrollContainer" unique_id=1497297555]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/separation = 8
+
+[node name="poor" type="Label" parent="GUI" unique_id=217718121]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.2469618
+anchor_top = 0.43595678
+anchor_right = 0.75303817
+anchor_bottom = 0.5640432
+offset_left = 213.5
+offset_top = 30.0
+offset_right = -213.5
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.105882354, 0.09803922, 1)
+theme_override_font_sizes/font_size = 60
+text = "YOU ARE TOO POOR"
+metadata/_edit_use_anchors_ = true

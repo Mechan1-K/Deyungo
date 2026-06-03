@@ -4,7 +4,7 @@ var shop_items: Array[Dictionary] = [
 	{
 		"id": "iron_axe",
 		"name": "Gooder axe",
-		"cost": 1000,
+		"cost": 1,
 		"image": preload("res://assets/Netherite_Axe.png")
 	}
 ]
@@ -20,6 +20,7 @@ func _ready() -> void:
 		shop_item.find_child("name").text = item["name"]
 		shop_item.find_child("cost").text = str(item["cost"])
 		shop_item.item_id = item["id"]
+		shop_item.cost = item["cost"]
 		find_child("VBoxContainer").add_child(shop_item)
 
 func exit():
